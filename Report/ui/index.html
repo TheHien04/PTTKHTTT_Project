@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ACCI – Wireframe giao diện</title>
+  <style>
+    :root { --bg:#f6f3ee; --ink:#1c2a33; --line:#c9c1b5; --accent:#0f5c4c; --panel:#fffdf9; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Noto Sans", "DejaVu Sans", sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:24px 32px; background:linear-gradient(120deg,#0f5c4c,#1f7a66); color:white; }
+    header h1 { margin:0 0 6px; font-size:28px; }
+    header p { margin:0; opacity:.9; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; padding:16px 32px; }
+    nav a { color:var(--accent); text-decoration:none; border:1px solid var(--line); background:var(--panel); padding:8px 12px; }
+    main { padding:0 32px 48px; display:grid; gap:28px; }
+    section { background:var(--panel); border:1px solid var(--line); padding:20px; }
+    section h2 { margin-top:0; border-bottom:2px solid var(--accent); padding-bottom:8px; }
+    .wire { border:1px dashed #7d7468; background:#fff; padding:16px; }
+    .topbar { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; font-weight:700; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; font-size:12px; margin-bottom:4px; color:#445; }
+    .field { border:1px solid var(--line); background:#faf8f4; padding:8px; min-height:36px; margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:8px; text-align:left; }
+    th { background:#eef4f2; }
+    .actions { display:flex; gap:8px; margin-top:12px; }
+    .btn { border:1px solid var(--accent); padding:8px 14px; background:#e7f3ef; color:var(--accent); font-weight:600; }
+    .btn.primary { background:var(--accent); color:white; }
+    .note { font-size:13px; color:#555; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ACCI – Thiết kế màn hình giao diện</h1>
+    <p>Nhóm 05 · PTTK HTTT · Wireframe phục vụ báo cáo Giai đoạn 2</p>
+  </header>
+  <nav>
+    <a href="#mh01">MH-01 Đăng nhập</a>
+    <a href="#mh02">MH-02 Lập phiếu ĐK</a>
+    <a href="#mh03">MH-03 Đăng ký lô đơn vị</a>
+    <a href="#mh04">MH-04 Thanh toán</a>
+    <a href="#mh05">MH-05 Gia hạn</a>
+    <a href="#mh06">MH-06 Nhập kết quả</a>
+    <a href="#mh07">MH-07 Giao chứng chỉ</a>
+    <a href="#mh08">MH-08 Lịch & phòng</a>
+    <a href="#mh09">MH-09 Nhân viên</a>
+  </nav>
+  <main>
+    <section id="mh01">
+      <h2>MH-01 · Đăng nhập</h2>
+      <div class="wire" style="max-width:420px">
+        <div class="topbar"><span>ACCI Staff Portal</span><span>v1.0</span></div>
+        <label>Tên đăng nhập</label><div class="field">vd: nv.tiepnhan01</div>
+        <label>Mật khẩu</label><div class="field">••••••••</div>
+        <div class="actions"><div class="btn primary">Đăng nhập</div></div>
+        <p class="note">Phân quyền theo VaiTro sau đăng nhập.</p>
+      </div>
+    </section>
+
+    <section id="mh02">
+      <h2>MH-02 · Lập phiếu đăng ký</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Tiếp nhận · Lập phiếu đăng ký</span><span>Trạng thái: Nháp</span></div>
+        <div class="grid2">
+          <div>
+            <label>Loại khách hàng</label><div class="field">○ Tự do ● Đơn vị</div>
+            <label>Tên khách hàng / đơn vị</label><div class="field">GG English Center</div>
+            <label>Email / SĐT / Địa chỉ</label><div class="field">contact@gg.edu.vn · 0909… · Q.1</div>
+          </div>
+          <div>
+            <label>Loại chứng chỉ</label><div class="field">☑ Anh ngữ ☐ Tin học</div>
+            <label>Lịch thi còn chỗ</label>
+            <div class="field">☑ 12/04/2025 – P001 (còn 8)<br/>☐ 19/04/2025 – P002 (còn 2)</div>
+          </div>
+        </div>
+        <label>Danh sách người thi</label>
+        <table>
+          <tr><th>Họ tên</th><th>CMND</th><th>Ngày sinh</th><th>SĐT</th></tr>
+          <tr><td>Trần Văn D</td><td>0792…</td><td>01/01/2004</td><td>0912…</td></tr>
+          <tr><td>Đỗ Văn B</td><td>0793…</td><td>02/02/2003</td><td>0913…</td></tr>
+        </table>
+        <div class="actions">
+          <div class="btn">+ Thêm thí sinh</div>
+          <div class="btn">Tính phí tạm</div>
+          <div class="btn primary">Lưu & In phiếu</div>
+        </div>
+        <p class="note">Validate: bắt buộc đủ thông tin; chặn chọn lịch hết chỗ; cập nhật sĩ số sau khi lưu.</p>
+      </div>
+    </section>
+
+    <section id="mh03">
+      <h2>MH-03 · Đăng ký theo lô đơn vị</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Tiếp nhận · Import đơn vị</span><span>Đơn vị: GG English Center</span></div>
+        <div class="grid2">
+          <div>
+            <label>File danh sách thí sinh</label><div class="field">[Upload] ds_gg_2025.csv</div>
+            <label>Kết quả validate</label>
+            <div class="field">22/22 dòng hợp lệ<br/>0 lỗi CMND trùng</div>
+          </div>
+          <div>
+            <label>Điều kiện tổ chức</label>
+            <div class="field">Số TS: 22 ≥ tối thiểu 15 ✓<br/>Phòng trống: P001/P002 ✓<br/>Giám thị khả dụng: 3 ✓</div>
+            <label>Lịch đề xuất</label><div class="field">12/04/2025 · Anh ngữ · P001</div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="btn">Xếp lịch tự động</div>
+          <div class="btn">Gửi phản hồi email</div>
+          <div class="btn primary">Tạo phiếu & chuyển kế toán</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mh04">
+      <h2>MH-04 · Thanh toán phiếu đăng ký</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Kế toán · Thanh toán</span><span>Hạn TT còn: 1 ngày</span></div>
+        <div class="grid2">
+          <div>
+            <label>Mã phiếu đăng ký</label><div class="field">PDK201 [Tra cứu]</div>
+            <label>Khách hàng</label><div class="field">GG English Center (Đơn vị)</div>
+            <label>Số thí sinh / Tổng phí</label><div class="field">22 TS · 22.000.000đ</div>
+          </div>
+          <div>
+            <label>Trợ giá</label><div class="field">10% (trần 15%) → −2.200.000đ</div>
+            <label>Còn phải thu</label><div class="field"><strong>19.800.000đ</strong></div>
+            <label>Hình thức</label><div class="field">○ Tiền mặt ● Chuyển khoản</div>
+            <label>Mã giao dịch</label><div class="field">VCB-20250401-8899</div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="btn primary">Xác nhận thanh toán</div>
+          <div class="btn">Hủy</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mh05">
+      <h2>MH-05 · Gia hạn lịch thi</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Tiếp nhận · Gia hạn</span><span>Đã gia hạn: 0/2 · Còn 36 giờ đến giờ thi</span></div>
+        <div class="grid2">
+          <div>
+            <label>Số báo danh / Mã PDT</label><div class="field">SBD100</div>
+            <label>Lịch hiện tại</label><div class="field">01/04/2025 · Phòng P001</div>
+            <label>Loại gia hạn</label><div class="field">● Đặc biệt (miễn phí) ○ Có phí</div>
+            <label>Minh chứng</label><div class="field">[Upload giấy bệnh án]</div>
+          </div>
+          <div>
+            <label>Lịch thay thế còn chỗ</label>
+            <div class="field">○ 14/04/2025 – P002<br/>● 28/04/2025 – P103</div>
+            <label>Phí gia hạn</label><div class="field">0đ (trường hợp đặc biệt)</div>
+          </div>
+        </div>
+        <div class="actions"><div class="btn primary">Xác nhận gia hạn</div></div>
+        <p class="note">Chặn nếu ≥2 lần hoặc &lt;24h trước giờ thi.</p>
+      </div>
+    </section>
+
+    <section id="mh06">
+      <h2>MH-06 · Nhập kết quả & chứng chỉ</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Nhập liệu</span><span>Đợt chấm: 04/2025</span></div>
+        <div class="grid2">
+          <div>
+            <label>SBD</label><div class="field">SBD201</div>
+            <label>Thí sinh</label><div class="field">Trần Văn D</div>
+            <label>Điểm thi</label><div class="field">7.5</div>
+            <label>Xếp loại</label><div class="field">Khá</div>
+          </div>
+          <div>
+            <label>Số chứng chỉ</label><div class="field">CC201</div>
+            <label>Ngày cấp / Hết hạn</label><div class="field">18/04/2025 – 18/04/2027</div>
+            <label>Gửi email thông báo</label><div class="field">☑ Tự gửi sau khi lưu</div>
+          </div>
+        </div>
+        <div class="actions"><div class="btn primary">Lưu kết quả & chứng chỉ</div></div>
+      </div>
+    </section>
+
+    <section id="mh07">
+      <h2>MH-07 · Tra cứu / giao chứng chỉ</h2>
+      <div class="wire">
+        <div class="topbar"><span>NV Tiếp nhận · Giao chứng chỉ</span><span></span></div>
+        <label>Tra cứu (SBD / CMND / Mã phiếu)</label><div class="field">SBD201 [Tìm]</div>
+        <table>
+          <tr><th>Thí sinh</th><th>Điểm</th><th>Số CC</th><th>Trạng thái</th></tr>
+          <tr><td>Trần Văn D</td><td>7.5</td><td>CC201</td><td>Chờ nhận</td></tr>
+        </table>
+        <div class="actions">
+          <div class="btn primary">Xác nhận đã nhận tại quầy</div>
+          <div class="btn">Đánh dấu gửi bưu điện (đơn vị)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mh08">
+      <h2>MH-08 · Quản lý lịch thi & phòng thi</h2>
+      <div class="wire">
+        <div class="topbar"><span>Quản trị · Lịch & phòng</span><span>Tab: Kỳ thi</span></div>
+        <div class="grid2">
+          <div>
+            <label>Phòng thi</label>
+            <table>
+              <tr><th>Mã</th><th>Tên</th><th>Sức chứa</th><th>Địa điểm</th></tr>
+              <tr><td>P001</td><td>Phòng 001</td><td>30</td><td>CS1 Q.1</td></tr>
+              <tr><td>P103</td><td>Phòng 103</td><td>25</td><td>CS1 Q.1</td></tr>
+            </table>
+          </div>
+          <div>
+            <label>Tạo kỳ thi</label>
+            <div class="field">Loại: Anh ngữ<br/>Ngày giờ: 12/04/2025 08:00<br/>Phòng: P001<br/>Tối đa: 30 · Tối thiểu đơn vị: 15</div>
+            <div class="actions"><div class="btn primary">Lưu kỳ thi</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mh09">
+      <h2>MH-09 · Quản lý nhân viên</h2>
+      <div class="wire">
+        <div class="topbar"><span>Quản trị · Nhân viên</span><span></span></div>
+        <table>
+          <tr><th>Mã NV</th><th>Họ tên</th><th>Vai trò</th><th>Username</th><th>TT</th></tr>
+          <tr><td>NV01</td><td>…</td><td>TiepNhan</td><td>nv.tiepnhan01</td><td>Active</td></tr>
+          <tr><td>NV02</td><td>…</td><td>KeToan</td><td>nv.ketoan01</td><td>Active</td></tr>
+          <tr><td>NV03</td><td>…</td><td>NhapLieu</td><td>nv.nhaplieu01</td><td>Active</td></tr>
+        </table>
+        <div class="actions">
+          <div class="btn primary">+ Thêm nhân viên</div>
+          <div class="btn">Reset mật khẩu</div>
+          <div class="btn">Khóa tài khoản</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

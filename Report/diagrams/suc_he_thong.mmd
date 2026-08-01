@@ -1,0 +1,64 @@
+flowchart TB
+  QT["👤 Quản trị hệ thống"]
+  NVTN["👤 Nhân viên tiếp nhận"]
+  NVKT["👤 Nhân viên kế toán"]
+  NVNL["👤 Nhân viên nhập liệu"]
+  KH["👤 Khách hàng"]
+  TIME["⏰ Time<br/>(2 tuần trước thi / sau 3 ngày)"]
+
+  subgraph SYS["Hệ thống quản lý thi chứng chỉ ACCI"]
+    Login(("Đăng nhập"))
+    Logout(("Đăng xuất"))
+    QLNV(("Quản lý nhân viên"))
+    QLLT(("Quản lý lịch thi & phòng thi"))
+
+    LapPDK(("Lập phiếu đăng ký"))
+    CungCapTT(("Cung cấp / nhập thông tin đăng ký"))
+    DKDonVi(("Đăng ký theo lô đơn vị"))
+
+    ThanhToan(("Thanh toán phiếu đăng ký"))
+    TinhTroGia(("Tính trợ giá đơn vị"))
+    HuyQuaHan(("Hủy phiếu đăng ký quá hạn"))
+
+    PhatHanh(("Phát hành phiếu dự thi"))
+    GhiNhanPDT(("Ghi nhận thông tin dự thi"))
+
+    GiaHan(("Gia hạn thời gian thi"))
+    TTGiaHan(("Thanh toán phí gia hạn"))
+
+    NhapKQ(("Nhập kết quả & chứng chỉ"))
+    CapCC(("Cấp / giao chứng chỉ"))
+    TraCuuCC(("Tra cứu chứng chỉ"))
+  end
+
+  QT --> Login
+  QT --> Logout
+  QT --> QLNV
+  QT --> QLLT
+
+  NVTN --> Login
+  NVTN --> Logout
+  NVTN --> LapPDK
+  NVTN --> DKDonVi
+  NVTN --> GiaHan
+  NVTN --> CapCC
+  NVTN --> TraCuuCC
+
+  NVKT --> Login
+  NVKT --> ThanhToan
+  NVKT --> TTGiaHan
+
+  NVNL --> Login
+  NVNL --> NhapKQ
+
+  KH --> CungCapTT
+  KH -.-> TraCuuCC
+
+  TIME --> PhatHanh
+  TIME --> HuyQuaHan
+
+  LapPDK -->|include| CungCapTT
+  DKDonVi -->|include| CungCapTT
+  PhatHanh -->|include| GhiNhanPDT
+  ThanhToan -.->|extend<br/>khách hàng đơn vị & >20 TS| TinhTroGia
+  GiaHan -.->|extend<br/>không thuộc TH đặc biệt| TTGiaHan

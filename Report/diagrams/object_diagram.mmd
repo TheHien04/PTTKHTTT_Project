@@ -1,0 +1,42 @@
+flowchart TB
+  KH1["kh1: KhachHang<br/>maKH=KH001<br/>ten=Nguyen Van A<br/>loai=TuDo"]
+  KH2["kh2: KhachHang<br/>maKH=KH002<br/>ten=GG English Center<br/>loai=DonVi"]
+  NT1["nt1: NguoiThi<br/>hoTen=Nguyen Van A"]
+  NT2["nt2: NguoiThi<br/>hoTen=Tran Van D"]
+  NT3["nt3: NguoiThi<br/>hoTen=Do Van B"]
+  NV1["nv1: NhanVien<br/>vaiTro=TiepNhan"]
+  NV2["nv2: NhanVien<br/>vaiTro=KeToan"]
+
+  PDK1["pdk1: PhieuDangKy<br/>ma=PDK100<br/>trangThai=DaThanhToan<br/>loaiThi=AnhNgu"]
+  PDK2["pdk2: PhieuDangKy<br/>ma=PDK101<br/>trangThai=ChoThanhToan<br/>loaiThi=TinHoc"]
+  PDK3["pdk3: PhieuDangKy<br/>ma=PDK201<br/>trangThai=DaThanhToan"]
+
+  CT1["ct1: ChiTietDangKy"]
+  CT2["ct2: ChiTietDangKy"]
+  CT3["ct3: ChiTietDangKy"]
+
+  PDT1["pdt1: PhieuDuThi<br/>sbd=SBD100<br/>ngay=01/04/2025<br/>phong=P001"]
+  PDT1b["pdt1b: PhieuDuThi<br/>sbd=SBD100<br/>ngay=28/04/2025<br/>phong=P103<br/>sau gia han"]
+  PDT2["pdt2: PhieuDuThi<br/>sbd=SBD201<br/>ngay=04/04/2025"]
+
+  GH1["gh1: GiaHanThi<br/>lyDo=Gay tay<br/>loai=DacBiet<br/>trangThai=DaDuyet"]
+  KQ1["kq1: KetQuaThi<br/>diem=7.5"]
+  CC1["cc1: ChungChi<br/>soCC=CC201<br/>ngayCap=18/04/2025<br/>han=18/04/2027"]
+
+  KH1 --> NT1
+  KH1 --> PDK1
+  KH1 --> PDK2
+  KH2 --> NT2
+  KH2 --> NT3
+  KH2 --> PDK3
+  NV1 --> PDK1
+  NV2 --> PDK1
+  PDK1 --> CT1
+  PDK2 --> CT2
+  PDK3 --> CT3
+  CT1 --> PDT1
+  PDT1 --> GH1
+  GH1 --> PDT1b
+  CT3 --> PDT2
+  PDT2 --> KQ1
+  KQ1 --> CC1

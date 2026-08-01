@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Time as Scheduler / Time
+  participant HT as Hệ thống ACCI
+  participant DB as CSDL
+  participant Mail as Email Service
+  actor NV as NV tiếp nhận
+
+  Time->>HT: Job: còn 14 ngày đến ngày thi
+  HT->>DB: Lấy chi tiết ĐK đã thanh toán, chưa phát hành
+  loop Mỗi thí sinh đủ điều kiện
+    HT->>DB: Sinh số báo danh, tạo PhieuDuThi
+    HT->>DB: Ghi nhận thời gian, địa điểm, phòng
+    HT->>Mail: Gửi email PDT cho khách hàng
+  end
+  alt Lỗi dữ liệu
+    HT-->>NV: Cảnh báo để xử lý thủ công
+  else Thành công
+    HT->>DB: Cập nhật trạng thái Đã phát hành
+  end

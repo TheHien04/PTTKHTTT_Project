@@ -1,0 +1,18 @@
+flowchart TB
+  Start([Bắt đầu]) --> CungCap[Khách hàng cung cấp thông tin phiếu dự thi<br/>+ giấy tờ minh chứng nếu có]
+  CungCap --> KT{Hợp lệ?<br/>≤ 2 lần/phiếu AND trước giờ thi ≥ 24h}
+  KT -->|Không| TuChoi([Từ chối yêu cầu - kết thúc])
+  KT -->|Có| HienLich[NV tiếp nhận chọn/gửi lịch thi thay thế]
+  HienLich --> Chon[Khách hàng chọn lịch phù hợp]
+  Chon --> CapNhat[Cập nhật thời gian trên phiếu đăng ký / chi tiết ĐK]
+  CapNhat --> PhanLoai{Thuộc trường hợp đặc biệt?<br/>bệnh tật / tai nạn / tang sự...}
+
+  PhanLoai -->|Có - đặc biệt| MienPhi[Ghi nhận gia hạn miễn phí]
+  PhanLoai -->|Không| ChuyenKT[Chuyển NV kế toán]
+  ChuyenKT --> LapPhieuGH[Lập phiếu gia hạn + thu phí]
+  LapPhieuGH --> TT{Thanh toán phí thành công?}
+  TT -->|Không| ChoTT([Chờ thanh toán / kết thúc tạm])
+  TT -->|Có| MienPhi
+
+  MienPhi --> ChoPH[Đưa vào danh sách chờ phát hành phiếu dự thi mới]
+  ChoPH --> End([Kết thúc])

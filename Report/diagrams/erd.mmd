@@ -1,0 +1,112 @@
+erDiagram
+  NHAN_VIEN ||--o{ PHIEU_DANG_KY : "lap"
+  KHACH_HANG ||--o{ NGUOI_THI : "co"
+  KHACH_HANG ||--o{ PHIEU_DANG_KY : "dat"
+  NGUOI_THI ||--o{ CHI_TIET_DANG_KY : "du_thi"
+  PHIEU_DANG_KY ||--|{ CHI_TIET_DANG_KY : "gom"
+  PHIEU_DANG_KY ||--o{ THANH_TOAN : "thanh_toan"
+  KY_THI ||--o{ CHI_TIET_DANG_KY : "thuoc"
+  PHONG_THI ||--o{ KY_THI : "to_chuc_tai"
+  CHI_TIET_DANG_KY ||--o| PHIEU_DU_THI : "phat_hanh"
+  PHIEU_DU_THI ||--o{ GIA_HAN_THI : "gia_han"
+  PHIEU_DU_THI ||--o| KET_QUA_THI : "co"
+  KET_QUA_THI ||--o| CHUNG_CHI : "cap"
+
+  KHACH_HANG {
+    string MaKH PK
+    string TenKH
+    string LoaiKH
+    string Email
+    string SDT
+    string DiaChi
+  }
+  NGUOI_THI {
+    string MaNT PK
+    string MaKH FK
+    string HoTen
+    date NgaySinh
+    string Email
+    string SDT
+    string CMND
+  }
+  PHIEU_DANG_KY {
+    string MaPDK PK
+    string MaKH FK
+    string MaNV_Lap FK
+    date NgayDangKy
+    decimal TongPhi
+    decimal TyLeTroGia
+    string TrangThai
+  }
+  CHI_TIET_DANG_KY {
+    string MaCTDK PK
+    string MaPDK FK
+    string MaNT FK
+    string MaKyThi FK
+    string TrangThaiThi
+  }
+  THANH_TOAN {
+    string MaTT PK
+    string MaPDK FK
+    datetime NgayThanhToan
+    string HinhThucTT
+    string MaGiaoDich
+    decimal SoTien
+    string TrangThai
+  }
+  PHONG_THI {
+    string MaPhong PK
+    string TenPhong
+    string DiaDiem
+    int SucChua
+  }
+  KY_THI {
+    string MaKyThi PK
+    string MaPhong FK
+    string TenKyThi
+    string LoaiKyThi
+    datetime NgayGioThi
+    int SoLuongToiDa
+    int SoLuongDaDK
+  }
+  PHIEU_DU_THI {
+    string MaPDT PK
+    string MaCTDK FK
+    string SoBaoDanh
+    string TrangThai
+  }
+  GIA_HAN_THI {
+    string MaGiaHan PK
+    string MaPDT FK
+    string LoaiGiaHan
+    string LyDo
+    string MinhChung
+    datetime NgayYeuCau
+    string MaKyThiMoi FK
+    decimal PhiGiaHan
+    string TrangThai
+  }
+  KET_QUA_THI {
+    string MaKQ PK
+    string MaPDT FK
+    decimal DiemThi
+    string XepLoai
+  }
+  CHUNG_CHI {
+    string MaCC PK
+    string MaKQ FK
+    string SoChungChi
+    date NgayCap
+    date NgayHetHan
+    string HinhThucNhan
+    string TrangThaiNhan
+  }
+  NHAN_VIEN {
+    string MaNV PK
+    string HoTen
+    string VaiTro
+    string Email
+    string TenDangNhap
+    string MatKhauHash
+    string TrangThai
+  }

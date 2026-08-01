@@ -1,0 +1,25 @@
+flowchart TB
+  Start([Bắt đầu]) --> ChonLoai{Loại khách hàng?}
+
+  ChonLoai -->|Tự do| TN1[NV tiếp nhận: yêu cầu cung cấp thông tin<br/>người đăng ký + người thi + loại chứng chỉ]
+  TN1 --> KH1[Khách hàng: cung cấp thông tin]
+  KH1 --> KT1{Thông tin đủ & hợp lệ?}
+  KT1 -->|Không| KH1
+  KT1 -->|Có| HienLich[Hệ thống/NV: hiển thị lịch đánh giá còn chỗ]
+  HienLich --> CoLich{Có lịch phù hợp?}
+  CoLich -->|Không| KetThuc1([Kết thúc - đăng ký sau])
+  CoLich -->|Có| ChonLich[Khách hàng: chọn một/nhiều lịch hoặc loại đánh giá]
+  ChonLich --> LapPhieu1[NV tiếp nhận: lập phiếu đăng ký]
+  LapPhieu1 --> InPhieu[In phiếu đăng ký cho khách hàng]
+  InPhieu --> CapNhatSL[Cập nhật số lượng thí sinh theo lịch]
+  CapNhatSL --> End1([Kết thúc])
+
+  ChonLoai -->|Đơn vị| Email[Đơn vị: gửi email danh sách thí sinh<br/>+ thời gian mong muốn]
+  Email --> KT2{Thông tin đăng ký hợp lệ?}
+  KT2 -->|Không| PhanHoiLoi[Phản hồi yêu cầu bổ sung] --> Email
+  KT2 -->|Có| KTDK{Đủ số lượng theo quy định<br/>VÀ đủ NV coi thi + phòng trống?}
+  KTDK -->|Không| TuChoi([Kết thúc - không đủ điều kiện tổ chức])
+  KTDK -->|Có| XepLich[Lên lịch, xếp phòng thi]
+  XepLich --> PhanHoi[Gửi phản hồi thông tin cho đơn vị]
+  PhanHoi --> GuiKT[Chuyển yêu cầu thanh toán sang NV kế toán]
+  GuiKT --> End2([Kết thúc])

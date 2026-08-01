@@ -1,0 +1,20 @@
+flowchart TB
+  Start([Bắt đầu]) --> ChuyenBai[Trung tâm chuyển bài thi sang đơn vị chấm thi]
+  ChuyenBai --> Cham[Đơn vị chấm thi gửi kết quả + chứng chỉ về trung tâm]
+  Cham --> Nhap[NV nhập liệu ghi nhận kết quả & thông tin chứng chỉ]
+  Nhap --> Mail[Email thông báo kết quả + thời gian nhận CC cho khách hàng]
+  Mail --> NhuCau{Khách hàng yêu cầu nhận chứng chỉ?}
+  NhuCau -->|Chưa| Cho([Chờ yêu cầu])
+  NhuCau -->|Có| Loai{Loại khách hàng?}
+
+  Loai -->|Tự do| CungCap[Cung cấp thông tin dự thi cho NV tiếp nhận]
+  CungCap --> TraCuu[Tra cứu chứng chỉ trên hệ thống]
+  TraCuu --> CoCC{Đã có chứng chỉ?}
+  CoCC -->|Chưa| BaoCho([Thông báo chờ])
+  CoCC -->|Có| Tra[Trả chứng chỉ + yêu cầu xác nhận đã nhận]
+  Tra --> CapNhat[Cập nhật trạng thái: Đã nhận]
+  CapNhat --> End([Kết thúc])
+
+  Loai -->|Đơn vị| BuuDien[Chuyển bưu điện theo địa chỉ trên phiếu đăng ký]
+  BuuDien --> CapNhat2[Cập nhật trạng thái: Đã gửi bưu điện]
+  CapNhat2 --> End

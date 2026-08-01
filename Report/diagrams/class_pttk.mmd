@@ -1,0 +1,115 @@
+classDiagram
+  class KhachHang {
+    +String maKH
+    +String tenKH
+    +String loaiKH
+    +String email
+    +String sdt
+    +String diaChi
+    +dangKyThi()
+    +yeuCauGiaHan()
+    +thanhToan()
+  }
+  class NguoiThi {
+    +String maNT
+    +String hoTen
+    +Date ngaySinh
+    +String email
+    +String sdt
+    +String cmnd
+    +kiemTraTrangThaiThi()
+  }
+  class NhanVien {
+    +String maNV
+    +String hoTen
+    +String vaiTro
+    +dangNhap()
+    +dangXuat()
+  }
+  class PhieuDangKy {
+    +String maPDK
+    +Date ngayDangKy
+    +Decimal tongPhi
+    +Decimal tyLeTroGia
+    +String trangThai
+    +xacNhanDangKy()
+    +huyDangKy()
+    +tinhTroGia()
+  }
+  class ChiTietDangKy {
+    +String maCTDK
+    +String trangThaiThi
+    +capNhatTrangThai()
+  }
+  class ThanhToan {
+    +String maTT
+    +DateTime ngayThanhToan
+    +String hinhThucTT
+    +String maGiaoDich
+    +Decimal soTien
+    +String trangThai
+    +xacNhanThanhToan()
+    +huyThanhToan()
+  }
+  class PhongThi {
+    +String maPhong
+    +String tenPhong
+    +String diaDiem
+    +int sucChua
+  }
+  class KyThi {
+    +String maKyThi
+    +String tenKyThi
+    +String loaiKyThi
+    +DateTime ngayGioThi
+    +int soLuongToiDa
+    +int soLuongDaDK
+    +kiemTraConCho()
+    +capNhatSoLuong()
+  }
+  class PhieuDuThi {
+    +String maPDT
+    +String soBaoDanh
+    +String trangThai
+    +phatHanh()
+    +xacNhanDuThi()
+  }
+  class GiaHanThi {
+    +String maGiaHan
+    +String loaiGiaHan
+    +String lyDo
+    +Decimal phiGiaHan
+    +String trangThai
+    +duyetGiaHan()
+    +huyGiaHan()
+  }
+  class KetQuaThi {
+    +String maKQ
+    +Decimal diemThi
+    +String xepLoai
+    +tinhXepLoai()
+  }
+  class ChungChi {
+    +String maCC
+    +String soChungChi
+    +Date ngayCap
+    +Date ngayHetHan
+    +String hinhThucNhan
+    +String trangThaiNhan
+    +capChungChi()
+    +xacNhanDaNhan()
+  }
+
+  KhachHang "1" --> "0..*" NguoiThi : co
+  KhachHang "1" --> "0..*" PhieuDangKy : dat
+  NhanVien "1" --> "0..*" PhieuDangKy : lap
+  PhieuDangKy "1" *-- "1..*" ChiTietDangKy : gom
+  NguoiThi "1" --> "0..*" ChiTietDangKy : du_thi
+  KyThi "1" --> "0..*" ChiTietDangKy : thuoc
+  PhongThi "1" --> "0..*" KyThi : to_chuc_tai
+  PhieuDangKy "1" --> "0..*" ThanhToan : thanh_toan
+  ChiTietDangKy "1" --> "0..1" PhieuDuThi : phat_hanh
+  PhieuDuThi "1" --> "0..2" GiaHanThi : gia_han
+  PhieuDuThi "1" --> "0..1" KetQuaThi : co
+  KetQuaThi "1" --> "0..1" ChungChi : cap
+  GiaHanThi --> KyThi : lich_moi

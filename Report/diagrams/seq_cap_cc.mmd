@@ -1,0 +1,34 @@
+sequenceDiagram
+  actor DV as Đơn vị chấm thi
+  actor NL as NV nhập liệu
+  actor NV as NV tiếp nhận
+  actor KH as Khách hàng
+  participant UI as Giao diện Chứng chỉ
+  participant HT as Hệ thống ACCI
+  participant DB as CSDL
+  participant Mail as Email Service
+
+  DV->>NL: Gửi kết quả + chứng chỉ
+  NL->>UI: Nhập điểm / thông tin CC
+  UI->>HT: luuKetQuaVaChungChi()
+  HT->>DB: INSERT KetQuaThi, ChungChi
+  HT->>Mail: Thông báo kết quả + lịch nhận CC
+  Mail-->>KH: Email thông báo
+
+  alt Khách hàng tự do
+    KH->>NV: Cung cấp thông tin dự thi
+    NV->>UI: Tra cứu chứng chỉ
+    UI->>HT: traCuuChungChi()
+    HT->>DB: SELECT
+    alt Chưa có CC
+      UI-->>NV: Thông báo chờ
+    else Có CC
+      NV->>KH: Trả chứng chỉ
+      KH->>NV: Xác nhận đã nhận
+      NV->>HT: capNhatTrangThaiNhan(DaNhan)
+    end
+  else Khách hàng đơn vị
+    HT->>DB: Lấy địa chỉ từ phiếu đăng ký
+    NV->>HT: xacNhanGuiBuuDien()
+    HT->>DB: UPDATE TrangThaiNhan=DaGuiBuuDien
+  end

@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor KH as Khách hàng
+  actor KT as NV kế toán
+  participant UI as Giao diện Thanh toán
+  participant HT as Hệ thống ACCI
+  participant DB as CSDL
+  participant Mail as Email Service
+
+  KH->>KT: Nộp phiếu đăng ký
+  KT->>UI: Tra cứu phiếu theo mã
+  UI->>HT: getPhieuDangKy()
+  HT->>DB: SELECT
+  HT-->>UI: Thông tin phiếu + trạng thái
+  alt Phiếu không hợp lệ / đã hủy
+    UI-->>KT: Thông báo lỗi
+  else Hợp lệ
+    opt Khách hàng đơn vị và số TS > 20
+      UI->>HT: tinhTroGia(10%, max 15%)
+      HT-->>UI: Số tiền sau trợ giá
+    end
+    KT->>UI: Chọn hình thức TT + xác nhận
+    UI->>HT: xacNhanThanhToan()
+    HT->>DB: INSERT ThanhToan<br/>UPDATE PhieuDangKy.TrangThai=DaThanhToan
+    opt Chuyển khoản đơn vị
+      HT->>Mail: Gửi phiếu thanh toán / nhận mã GD
+      Mail-->>KT: Xác nhận mã thanh toán
+    end
+    HT-->>UI: Thanh toán thành công
+    UI-->>KH: Biên nhận / hóa đơn
+  end

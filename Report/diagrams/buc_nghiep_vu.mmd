@@ -1,0 +1,29 @@
+flowchart LR
+  KH["👤 Khách hàng<br/>(tự do / đơn vị)"]
+  DT["👤 Đơn vị chấm thi"]
+
+  subgraph ACCI["Trung tâm tổ chức thi ACCI"]
+    UC1(("Lập phiếu đăng ký"))
+    UC1a(("Cung cấp thông tin đăng ký"))
+    UC2(("Thanh toán phiếu đăng ký"))
+    UC3(("Phát hành phiếu dự thi"))
+    UC3a(("Ghi nhận thông tin dự thi"))
+    UC4(("Gia hạn thời gian thi"))
+    UC4a(("Thanh toán phí gia hạn"))
+    UC5(("Nhập kết quả và chứng chỉ"))
+    UC6(("Cấp / giao chứng chỉ"))
+    UC7(("Hủy phiếu đăng ký quá hạn"))
+  end
+
+  KH --> UC1
+  KH --> UC2
+  KH --> UC4
+  KH --> UC6
+  DT --> UC5
+
+  UC1 -->|include| UC1a
+  UC3 -->|include| UC3a
+  UC4 -.->|extend<br/>không thuộc trường hợp đặc biệt| UC4a
+  UC2 --> UC3
+  UC4 --> UC3
+  UC5 --> UC6

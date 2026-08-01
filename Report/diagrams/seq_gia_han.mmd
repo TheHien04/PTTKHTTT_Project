@@ -1,0 +1,29 @@
+sequenceDiagram
+  actor KH as Khách hàng
+  actor NV as NV tiếp nhận
+  actor KT as NV kế toán
+  participant UI as Giao diện Gia hạn
+  participant HT as Hệ thống ACCI
+  participant DB as CSDL
+
+  KH->>NV: Yêu cầu gia hạn + PDT + minh chứng
+  NV->>UI: Tra cứu phiếu dự thi
+  UI->>HT: kiemTraDieuKienGiaHan()
+  HT->>DB: Đếm số lần gia hạn, kiểm tra còn ≥ 24h
+  alt Không hợp lệ
+    HT-->>UI: Từ chối
+  else Hợp lệ
+    HT->>DB: Lấy lịch thi thay thế còn chỗ
+    HT-->>UI: Danh sách lịch
+    KH->>UI: Chọn lịch mới
+    alt Không thuộc TH đặc biệt
+      UI->>KT: Chuyển lập phiếu phí gia hạn
+      KT->>HT: thuPhiGiaHan()
+      HT->>DB: INSERT ThanhToan / cập nhật GiaHanThi
+    else Trường hợp đặc biệt
+      HT->>DB: Ghi nhận gia hạn miễn phí
+    end
+    HT->>DB: INSERT GiaHanThi<br/>UPDATE ChiTietDangKy + đưa vào chờ phát hành PDT mới
+    HT-->>UI: Gia hạn thành công
+    UI-->>KH: Xác nhận lịch mới
+  end

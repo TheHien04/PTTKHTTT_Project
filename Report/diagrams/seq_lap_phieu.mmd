@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor KH as Khách hàng
+  actor NV as NV tiếp nhận
+  participant UI as Giao diện Đăng ký
+  participant HT as Hệ thống ACCI
+  participant DB as CSDL
+
+  KH->>NV: Yêu cầu đăng ký thi
+  NV->>UI: Mở màn hình lập phiếu đăng ký
+  UI->>KH: Yêu cầu nhập thông tin
+  KH->>UI: Thông tin người ĐK / người thi / loại chứng chỉ
+  UI->>HT: Kiểm tra hợp lệ
+  HT->>DB: Tra cứu / lưu tạm
+  alt Thông tin không hợp lệ
+    HT-->>UI: Báo lỗi
+    UI-->>KH: Yêu cầu nhập lại
+  else Hợp lệ
+    HT->>DB: Lấy lịch thi còn chỗ
+    HT-->>UI: Danh sách lịch thi
+    UI-->>KH: Hiển thị lịch
+    KH->>UI: Chọn lịch (có thể nhiều)
+    UI->>HT: Tạo phiếu đăng ký + chi tiết
+    HT->>DB: INSERT PhieuDangKy, ChiTietDangKy<br/>UPDATE KyThi.soLuongDaDK
+    HT-->>UI: Phiếu đăng ký (trạng thái Chờ thanh toán)
+    UI-->>NV: In / xuất phiếu
+    NV-->>KH: Giao phiếu đăng ký
+  end

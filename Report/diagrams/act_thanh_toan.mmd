@@ -1,0 +1,28 @@
+flowchart TB
+  Start([Bắt đầu]) --> Nop[Khách hàng nộp phiếu đăng ký cho NV kế toán]
+  Nop --> KT{Phiếu hợp lệ theo quy định thanh toán?}
+  KT -->|Không| Loi([Thông báo lỗi - kết thúc])
+  KT -->|Có| LoaiKH{Loại khách hàng?}
+
+  LoaiKH -->|Tự do| LapHD[Lập hóa đơn thanh toán]
+  LapHD --> ThuTien[Thu tiền / ghi nhận thanh toán thành công]
+  ThuTien --> CapNhat1[Cập nhật trạng thái phiếu: Đã thanh toán]
+
+  LoaiKH -->|Đơn vị| Duyet[Duyệt thông tin đăng ký]
+  Duyet --> TroGia{Số thí sinh > 20?}
+  TroGia -->|Có| TinhGiam[Tính trợ giá: 10%, tối đa 15% tổng phí]
+  TroGia -->|Không| LapPhieuTT
+  TinhGiam --> LapPhieuTT[Lập phiếu thanh toán]
+  LapPhieuTT --> GuiMail[Gửi phiếu thanh toán qua email]
+  GuiMail --> GuiMa[Đơn vị gửi mã thanh toán chuyển khoản]
+  GuiMa --> DuyetTT[NV kế toán duyệt thanh toán]
+  DuyetTT --> CapNhat1
+
+  CapNhat1 --> Cho{Đến 2 tuần trước ngày thi<br/>và phiếu đã thanh toán?}
+  Cho -->|Có| PhatHanh[Phát hành phiếu dự thi:<br/>SBD, thời gian, địa điểm]
+  PhatHanh --> EmailKH[Gửi email thông báo cho khách hàng]
+  EmailKH --> GhiNhan[Ghi nhận thông tin phục vụ điểm danh / nhập điểm]
+  GhiNhan --> End([Kết thúc])
+
+  Start -.-> QuaHan{Quá 3 ngày chưa thanh toán?}
+  QuaHan -->|Có| Huy[Hủy phiếu đăng ký] --> EndHuy([Kết thúc - đã hủy])
