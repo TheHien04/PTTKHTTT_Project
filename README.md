@@ -18,21 +18,7 @@ Mục tiêu đồ án:
 
 ---
 
-## 2. Thông tin nhóm
-
-| Vai trò | MSSV | Họ và tên |
-|---|---|---|
-| Nhóm trưởng | 22127107 | Nguyễn Thế Hiển |
-| Thành viên | 22127217 | Trần Xuân Kiên |
-| Thành viên | 22127355 | Nguyễn Trần Đại Quốc |
-| Thành viên | 22127356 | Trần Nguyễn Lộc Quý |
-| Thành viên | 20127293 | Quí Nguyễn Phước Định Quân |
-
-**Mã nhóm:** 05
-
----
-
-## 3. Phạm vi nghiệp vụ
+## 2. Phạm vi nghiệp vụ
 
 Theo đề đồ án, hệ thống bao phủ bốn quy trình chính:
 
@@ -45,7 +31,7 @@ Theo đề đồ án, hệ thống bao phủ bốn quy trình chính:
 
 ---
 
-## 4. Cấu trúc kho tài liệu
+## 3. Cấu trúc kho tài liệu
 
 ```text
 PTTKHTTT_Project/
@@ -66,7 +52,7 @@ PTTKHTTT_Project/
 
 ---
 
-## 5. Tiến độ theo thang điểm đề bài
+## 4. Tiến độ theo thang điểm đề bài
 
 | Giai đoạn | Nội dung | Trọng số |
 |---|---|---|
@@ -77,7 +63,7 @@ PTTKHTTT_Project/
 
 ---
 
-## 6. Phương pháp thực hiện
+## 5. Phương pháp thực hiện
 
 Đồ án được thực hiện theo hướng tiếp cận mô hình hóa hướng đối tượng / UML trong phân tích thiết kế hệ thống thông tin:
 
@@ -88,7 +74,7 @@ PTTKHTTT_Project/
 
 ---
 
-## 7. Hướng dẫn đọc tài liệu
+## 6. Hướng dẫn đọc tài liệu
 
 1. Đọc `DOAN_PTTKHTTT.pdf` để nắm bài toán và tiêu chí chấm.  
 2. Đọc `Report/GD1.pdf` cho phần phân tích.  
@@ -97,12 +83,12 @@ PTTKHTTT_Project/
 
 ---
 
-## 8. Ghi chú khoa học
+## 7. Ghi chú khoa học
 
 - Nội dung báo cáo trình bày theo mẫu được cung cấp trên hệ thống môn học.
 - Các giả định bổ sung (nếu có) cần được nêu rõ trong báo cáo và giữ nhất quán giữa sơ đồ, đặc tả và thiết kế.
-- Tài liệu trong kho này phục vụ mục đích học thuật của đồ án nhóm; không thay thế quy trình vận hành thực tế của đơn vị ACCI ngoài đời.
+- Tài liệu trong kho này phục vụ mục đích học thuật của đồ án; không thay thế quy trình vận hành thực tế của đơn vị ACCI ngoài đời.
 
 ---
 
-© Nhóm 05 — Đồ án PTTK HTTT, ĐH KHTN, ĐHQG-HCM
+© Đồ án PTTK HTTT — ĐH KHTN, ĐHQG-HCM
