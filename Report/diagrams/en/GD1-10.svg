@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1040" viewBox="0 0 1180 1040">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="590.0" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#173B63">System use-case model — ACCI</text>
+<rect x="300" y="70" width="580" height="830" rx="18" fill="#FCFDFE" stroke="#173B63" stroke-width="2.4"/>
+<rect x="320" y="57" width="430" height="28" fill="#ffffff"/>
+<text x="332" y="77" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#173B63">ACCI examination management system</text>
+<polyline points="119,641 460,145" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,641 460,645" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,641 460,845" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,291 460,245" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,291 460,645" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,441 460,445" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,441 460,545" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,391 720,345" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,391 720,545" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,846 460,745" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,641 720,245" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,641 720,545" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,641 720,745" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,641 720,845" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<ellipse cx="590" cy="145" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-01</text>
+<text x="590" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Create registration batch</text>
+<ellipse cx="590" cy="245" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="243" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-02</text>
+<text x="590" y="265" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Record payment</text>
+<ellipse cx="590" cy="345" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-03</text>
+<text x="590" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Cancel overdue batch</text>
+<ellipse cx="590" cy="445" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="443" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-04</text>
+<text x="590" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Schedule and assign resources</text>
+<ellipse cx="590" cy="545" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="543" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-05</text>
+<text x="590" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Issue admission tickets</text>
+<ellipse cx="590" cy="645" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="643" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-06</text>
+<text x="590" y="665" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Process extension</text>
+<ellipse cx="590" cy="745" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="743" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-07</text>
+<text x="590" y="765" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Enter result and create certificate</text>
+<ellipse cx="590" cy="845" rx="130.0" ry="36.0" fill="#EAF7F5" stroke="#28A6A3" stroke-width="2.2"/>
+<text x="590" y="843" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">SUC-08</text>
+<text x="590" y="865" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Deliver certificate</text>
+<circle cx="95" cy="613" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M95,625 V660 M75,639 H115 M95,660 L77,684 M95,660 L113,684" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="705" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Intake officer</text>
+<text x="95" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">staff actor</text>
+<circle cx="95" cy="263" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M95,275 V310 M75,289 H115 M95,310 L77,334 M95,310 L113,334" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Accountant</text>
+<text x="95" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">staff actor</text>
+<circle cx="95" cy="413" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M95,425 V460 M75,439 H115 M95,460 L77,484 M95,460 L113,484" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Scheduling officer</text>
+<text x="95" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">staff actor</text>
+<circle cx="95" cy="818" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M95,830 V865 M75,844 H115 M95,865 L77,889 M95,865 L113,889" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="910" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Data-entry officer</text>
+<text x="95" y="945" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">staff actor</text>
+<circle cx="1080" cy="613" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M1080,625 V660 M1060,639 H1100 M1080,660 L1062,684 M1080,660 L1098,684" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="705" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Email service</text>
+<text x="1080" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">external system actor</text>
+<circle cx="1080" cy="363" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M1080,375 V410 M1060,389 H1100 M1080,410 L1062,434 M1080,410 L1098,434" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Scheduled job</text>
+<text x="1080" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">external system actor</text>
+<text x="590.0" y="1024" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#667B8E">Customers are business actors, not direct system actors in the current internal-system scope.</text>
+</svg>

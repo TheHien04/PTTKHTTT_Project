@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#165ea8" />
+    <meta name="description" content="Không gian điều hành khảo thí ACCI: đăng ký, lịch thi, thanh toán và chứng chỉ." />
+    <title>ACCI — Exam operations</title>
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg" />
+    <link rel="stylesheet" href="styles.css?v=20261216-09" />
+    <script src="src/js/i18n/messages.js?v=20261216-09" defer></script>
+    <script src="src/js/i18n.js?v=20261216-09" defer></script>
+    <script src="dist/app.bundle.js?v=20261216-10" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div id="app-shell" class="app-shell" hidden>
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="#overview" aria-label="ACCI, trang tổng quan">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img" focusable="false">
+              <g class="logo-cap"><rect x="11" y="4" width="18" height="12" rx="4" fill="#ffd264"/><circle cx="16.5" cy="8.5" r="2" fill="#fff0b4"/><circle cx="23.5" cy="8.5" r="2" fill="#fff0b4"/></g>
+              <path d="M8 17.5C8 14.5 10.5 12 13.5 12h13C29.5 12 32 14.5 32 17.5v12A7.5 7.5 0 0 1 24.5 37h-9A7.5 7.5 0 0 1 8 29.5v-12Z" fill="#fff"/>
+              <circle cx="16" cy="23" r="3.4" fill="#dceafa"/><circle cx="24" cy="23" r="3.4" fill="#dceafa"/>
+              <circle cx="16.8" cy="23.3" r="1.6" fill="#123b63"/><circle cx="23.2" cy="23.3" r="1.6" fill="#123b63"/>
+              <path d="m20 26 3 3.1h-6L20 26Z" fill="#f28d76"/>
+              <path d="M12.2 32h15.6" stroke="#dceafa" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>ACCI</strong><small>ĐIỀU HÀNH KHẢO THÍ</small></span>
+        </a>
+
+        <div class="workspace-card">
+          <span class="workspace-avatar">A</span>
+          <span class="workspace-copy"><strong>Trung tâm khảo thí</strong><small>Không gian làm việc</small></span>
+        </div>
+
+        <nav class="nav-list" aria-label="Các khu vực">
+          <p class="nav-label">TỔNG QUAN</p>
+          <a href="#overview" data-route="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Tổng quan</span>
+          </a>
+          <p class="nav-label nav-label-spaced">QUY TRÌNH KHẢO THÍ</p>
+          <a href="#registration" data-route="registration">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5V10z"/><path d="M13 3.8V10h6.2M8 14h8M8 17.5h5"/></svg>
+            <span>Đợt đăng ký</span>
+          </a>
+          <a href="#payments" data-route="payments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 9.5h17M7 15h4"/></svg>
+            <span>Thanh toán</span>
+          </a>
+          <a href="#schedule" data-route="schedule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3M13 13h3M8 16.5h3"/></svg>
+            <span>Lịch &amp; phiếu dự thi</span>
+          </a>
+          <a href="#extensions" data-route="extensions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9a7.5 7.5 0 0 1 12.8-2L20 9M4 17v-5h5M19.2 15a7.5 7.5 0 0 1-12.8 2L4 15"/></svg>
+            <span>Gia hạn</span>
+          </a>
+          <a href="#results" data-route="results">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8M9 4.5v4l-4 7.2A3.2 3.2 0 0 0 7.8 20h8.4a3.2 3.2 0 0 0 2.8-4.3L15 8.5v-4M8 14h8M9.5 17h5"/></svg>
+            <span>Kết quả &amp; chứng chỉ</span>
+          </a>
+          <a href="#admin" data-route="admin" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20M16 5.5a3.5 3.5 0 0 1 0 6.8M17 15a5 5 0 0 1 3.5 4.8V20"/></svg>
+            <span>Quản trị</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-status"><span class="live-dot" aria-hidden="true"></span><span><strong>Đang làm việc</strong><small>Trung tâm khảo thí ACCI</small></span></div>
+          <div class="sidebar-user"><span class="user-avatar" id="sidebar-user-avatar">MA</span><span class="user-copy"><strong id="sidebar-user-name">Minh Anh</strong><small id="sidebar-user-role">Chuyên viên tiếp nhận</small></span><span class="user-role" id="sidebar-user-code">TN</span></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-title"><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="page-title">Tổng quan</strong></div><span class="topbar-subtitle">Quản lý quy trình tổ chức thi</span></div>
+          <div class="topbar-actions">
+            <button id="command-trigger" class="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-dialog" aria-label="Mở tìm nhanh" aria-keyshortcuts="Control+K Meta+K /">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <span class="command-trigger-label">Tìm nhanh...</span>
+              <kbd>⌘ K</kbd>
+            </button>
+            <div class="language-switch" role="group" aria-label="Ngôn ngữ giao diện">
+              <button type="button" data-language="vi" aria-pressed="true" title="Chuyển sang tiếng Việt">VI</button>
+              <button type="button" data-language="en" aria-pressed="false" title="Switch to English">EN</button>
+            </div>
+            <span class="today-chip" id="today-label" data-i18n-skip>Hôm nay</span>
+            <div class="account-control">
+              <button id="account-trigger" class="account-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Chọn nhân sự và phạm vi công việc">
+                <span class="account-avatar" id="topbar-user-avatar">MA</span>
+                <span class="account-trigger-copy"><strong id="topbar-user-name">Minh Anh</strong><small id="topbar-user-role">Chuyên viên tiếp nhận</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+              <div id="account-menu" class="account-menu" role="menu" aria-label="Danh sách nhân sự và vai trò" hidden>
+                <div class="account-menu-heading"><strong>Phiên làm việc</strong><small id="account-profile-details">Đang đăng nhập</small></div>
+                <button id="logout-button" class="account-logout" type="button" role="menuitem">Đăng xuất</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+          <div id="app-view"></div>
+          <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+        </main>
+
+        <footer class="app-footer"><span>ACCI · Hệ thống điều hành khảo thí</span></footer>
+      </div>
+    </div>
+    <main id="login-screen" class="auth-screen" hidden>
+      <section class="auth-card" aria-labelledby="login-title">
+        <div class="auth-art" aria-hidden="true">
+          <div class="auth-art-orbit auth-orbit-one"></div><div class="auth-art-orbit auth-orbit-two"></div>
+          <img src="assets/illustrations/exam-centre-model.svg" alt="" class="auth-building" />
+          <img src="assets/illustrations/mascot-mimo.png" alt="" class="auth-mascot" />
+          <div class="auth-art-caption"><span>ACCI</span><strong>Mỗi kỳ thi, một hành trình vững vàng.</strong></div>
+        </div>
+        <div class="auth-content">
+          <a class="auth-brand" href="#" aria-label="ACCI">
+            <img src="assets/branding/favicon.svg" width="42" height="42" alt="" />
+            <span><strong>ACCI</strong><small>EXAM OPERATIONS</small></span>
+          </a>
+          <span class="auth-kicker">WORKSPACE ACCESS</span>
+          <h1 id="login-title">Đăng nhập workspace</h1>
+          <p class="auth-intro">Dùng tài khoản nhân viên được cấp để mở đúng khu vực nghiệp vụ của bạn.</p>
+          <form id="login-form" class="auth-form">
+            <div class="field"><label for="login-username">Tên đăng nhập</label><input id="login-username" name="username" autocomplete="username" required /></div>
+            <div class="field"><label for="login-password">Mật khẩu</label><input id="login-password" name="password" type="password" autocomplete="current-password" required /></div>
+            <p id="login-error" class="auth-error" role="alert" hidden></p>
+            <button id="login-submit" class="button auth-submit" type="submit">Đăng nhập <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-footnote"><span class="auth-shield" aria-hidden="true">✓</span> Phiên đăng nhập được xác thực và kiểm tra quyền ở máy chủ.</p>
+        </div>
+      </section>
+    </main>
+    <dialog id="command-dialog" class="command-dialog" aria-labelledby="command-heading" aria-describedby="command-help">
+      <div class="command-panel">
+        <div class="command-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <label class="sr-only" for="command-input">Tìm trang hoặc thao tác</label>
+          <input id="command-input" type="search" autocomplete="off" placeholder="Tìm trang hoặc thao tác..." aria-controls="command-results" />
+          <button id="command-close" class="command-close" type="button" aria-label="Đóng tìm nhanh">Esc</button>
+        </div>
+        <div class="command-section-label" id="command-heading">Đi tới một khu vực</div>
+        <div id="command-results" class="command-results"></div>
+        <div class="command-help" id="command-help">
+          <span>Điều hướng trong workspace</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> chọn <kbd>Enter</kbd> mở <kbd>Esc</kbd> đóng</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="discount-decision-dialog" class="decision-dialog" aria-labelledby="discount-decision-title" aria-describedby="discount-decision-copy">
+      <form id="discount-decision-form">
+        <span class="page-kicker">PHÊ DUYỆT KẾ TOÁN</span>
+        <h2 id="discount-decision-title">Quyết định đề nghị giảm giá</h2>
+        <p id="discount-decision-copy"></p>
+        <div class="field"><label for="discount-decision-reason">Căn cứ quyết định <span class="required">*</span></label><textarea id="discount-decision-reason" name="reason" rows="4" required></textarea></div>
+        <div class="form-actions"><button id="discount-decision-cancel" class="button secondary" type="button">Quay lại</button><button id="discount-decision-submit" class="button" type="submit">Xác nhận</button></div>
+      </form>
+    </dialog>
+    <dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="ticket-dialog-heading">
+      <div class="ticket-dialog-head">
+        <div><span class="page-kicker">PHIẾU DỰ THI</span><h2 id="ticket-dialog-heading">Xem phiếu dự thi</h2></div>
+        <button id="ticket-dialog-close" class="icon-button" type="button" aria-label="Đóng" title="Đóng">×</button>
+      </div>
+      <div id="ticket-preview" class="ticket-preview"></div>
+      <div class="ticket-dialog-actions"><span class="field-hint">Bản xem/in nội bộ · chưa phải phiếu dự thi chính thức.</span><div><button id="ticket-dialog-cancel" class="button secondary" type="button">Đóng</button><button id="ticket-print" class="button" type="button">In phiếu</button></div></div>
+    </dialog>
+  </body>
+</html>

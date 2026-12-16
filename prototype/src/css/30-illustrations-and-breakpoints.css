@@ -1,0 +1,17 @@
+/* Isometric exam-centre model inspired by architectural cutaway illustrations. */
+.architecture-model { position: absolute; z-index: 0; right: -10%; bottom: -3%; width: min(550px, 116%); height: 108%; object-fit: contain; object-position: right bottom; filter: drop-shadow(0 15px 18px rgb(18 59 99 / 0.10)); pointer-events: none; transform-origin: 76% 76%; animation: architecture-float 8s ease-in-out infinite; }
+.welcome-art .session-glance { z-index: 1; justify-self: start; align-self: center; width: min(355px, 78%); margin-left: 0; }
+.welcome-art .mascot-mimo { width: min(44%, 175px); right: -17px; bottom: -21px; }
+.session-glance-copy { width: 70%; }
+@keyframes architecture-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -5px, 0); } }
+@media (max-width: 840px) {
+  .architecture-model { right: -3%; bottom: -2%; width: min(620px, 88%); height: 112%; }
+  .welcome-art .session-glance { width: min(365px, 68%); }
+}
+@media (max-width: 720px) {
+  .welcome-art { min-height: 350px; }
+  .architecture-model { top: -1%; right: -6%; bottom: auto; width: 94%; height: 78%; opacity: 0.88; }
+  .welcome-art .session-glance { align-self: end; width: min(365px, 94%); margin-bottom: 0; }
+  .welcome-art .mascot-mimo { width: min(48%, 160px); right: -16px; bottom: -18px; }
+  .session-glance-copy { width: 68%; }
+}

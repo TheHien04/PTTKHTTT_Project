@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="940" viewBox="0 0 1180 940">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="590.0" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#173B63">Business use-case model — ACCI</text>
+<rect x="300" y="70" width="580" height="760" rx="18" fill="#FCFDFE" stroke="#173B63" stroke-width="2.4"/>
+<rect x="320" y="57" width="430" height="28" fill="#ffffff"/>
+<text x="332" y="77" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#173B63">Business process scope — ACCI</text>
+<polyline points="119,386 365,145" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,386 365,260" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,386 365,375" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,386 365,490" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,386 365,720" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,526 815,605" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,801 815,720" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,556 365,145" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,556 365,490" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,556 365,720" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,371 815,260" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,371 815,490" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,251 365,145" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="119,251 365,375" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<polyline points="1056,656 815,605" fill="none" stroke="#8CA2B5" stroke-width="1.7"/>
+<ellipse cx="590" cy="145" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-01</text>
+<text x="590" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Create registration batch</text>
+<ellipse cx="590" cy="260" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-02</text>
+<text x="590" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Collect batch payment</text>
+<ellipse cx="590" cy="375" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="373" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-03</text>
+<text x="590" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Schedule exams and issue tickets</text>
+<ellipse cx="590" cy="490" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="488" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-04</text>
+<text x="590" y="510" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Extend an exam entry</text>
+<ellipse cx="590" cy="605" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-05</text>
+<text x="590" y="625" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Receive results and create certificates</text>
+<ellipse cx="590" cy="720" rx="225.0" ry="33.0" fill="#EAF4FB" stroke="#2B78B8" stroke-width="2.2"/>
+<text x="590" y="718" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#173B63">BUC-06</text>
+<text x="590" y="740" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#193247">Hand over certificates</text>
+<circle cx="95" cy="358" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M95,370 V405 M75,384 H115 M95,405 L77,429 M95,405 L113,429" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="450" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Customer</text>
+<text x="95" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">external business actor</text>
+<circle cx="95" cy="528" r="12" fill="none" stroke="#2B78B8" stroke-width="2.5"/>
+<path d="M95,540 V575 M75,554 H115 M95,575 L77,599 M95,575 L113,599" fill="none" stroke="#2B78B8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="620" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#2B78B8">Intake officer</text>
+<text x="95" y="655" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">business worker</text>
+<circle cx="95" cy="223" r="12" fill="none" stroke="#2B78B8" stroke-width="2.5"/>
+<path d="M95,235 V270 M75,249 H115 M95,270 L77,294 M95,270 L113,294" fill="none" stroke="#2B78B8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="95" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#2B78B8">Scheduling officer</text>
+<text x="95" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">business worker</text>
+<circle cx="1080" cy="343" r="12" fill="none" stroke="#2B78B8" stroke-width="2.5"/>
+<path d="M1080,355 V390 M1060,369 H1100 M1080,390 L1062,414 M1080,390 L1098,414" fill="none" stroke="#2B78B8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#2B78B8">Accountant</text>
+<text x="1080" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">business worker</text>
+<circle cx="1080" cy="628" r="12" fill="none" stroke="#2B78B8" stroke-width="2.5"/>
+<path d="M1080,640 V675 M1060,654 H1100 M1080,675 L1062,699 M1080,675 L1098,699" fill="none" stroke="#2B78B8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="720" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#2B78B8">Data-entry officer</text>
+<text x="1080" y="755" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">business worker</text>
+<circle cx="1080" cy="498" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M1080,510 V545 M1060,524 H1100 M1080,545 L1062,569 M1080,545 L1098,569" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="590" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Examination board</text>
+<text x="1080" y="625" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">external business actor</text>
+<circle cx="1080" cy="773" r="12" fill="none" stroke="#173B63" stroke-width="2.5"/>
+<path d="M1080,785 V820 M1060,799 H1100 M1080,820 L1062,844 M1080,820 L1098,844" fill="none" stroke="#173B63" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1080" y="865" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="650" fill="#173B63">Courier service</text>
+<text x="1080" y="900" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667B8E">external business actor</text>
+<text x="590.0" y="924" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#667B8E">Staff are business workers; customer, examination board and courier are external business actors.</text>
+</svg>

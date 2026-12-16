@@ -1,0 +1,20 @@
+services:
+  acci:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ACCI_ENV: demo
+      ACCI_ALLOW_NONLOCAL_BIND: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - acci_data:/app/backend/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  acci_data:

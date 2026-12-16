@@ -1,85 +1,225 @@
-# Hệ thống quản lý Trung tâm tổ chức thi chứng chỉ Anh ngữ và Tin học ACCI
+# ACCI — Exam Operations Workspace
 
-Đồ án **Phân tích Thiết kế Hệ thống thông tin (PTTK HTTT)** — mô hình hóa và thiết kế hệ thống thông tin hỗ trợ vận hành Trung tâm tổ chức thi chứng chỉ Anh ngữ và Tin học **ACCI**.
+**Hệ thống điều hành trung tâm khảo thí | Examination Centre Information System**
 
----
+> Academic software project for *Information Systems Analysis & Design (TH2012)*. This repository contains a local, synthetic-data prototype and its technical design artefacts. It is not a production examination platform.
 
-## Mô tả dự án
+[Tiếng Việt](#tổng-quan) · [English](#overview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Security](#security-and-data-handling) · [Project structure](#project-structure)
 
-Trung tâm ACCI cung cấp dịch vụ khảo sát, tổ chức thi và cấp chứng chỉ **Anh ngữ** / **Tin học** cho nhiều cấp độ (từ tiểu học đến đại học). Hệ thống phục vụ hai nhóm khách hàng:
+![ACCI Results and Certificates workspace on mobile](prototype/screenshots/results-mobile.png)
 
-- **Khách hàng tự do:** cá nhân đăng ký thi trực tiếp tại trung tâm.
-- **Khách hàng đơn vị:** trung tâm luyện thi, trường học… đăng ký theo danh sách (thường qua email), có thể được xếp lịch/phòng riêng khi đủ điều kiện tổ chức.
+*Results and certificate-delivery workspace. Screenshots use synthetic demonstration records.*
 
-Mục tiêu của project là phân tích nghiệp vụ hiện tại, xác định phần cần tin học hóa, rồi đề xuất thiết kế hệ thống (dữ liệu, giao diện, tương tác) để quản lý xuyên suốt chuỗi: đăng ký → thanh toán → phiếu dự thi → gia hạn (nếu có) → kết quả → chứng chỉ.
+## Tổng quan
 
----
+ACCI mô hình hóa quy trình vận hành tại một trung tâm khảo thí: tiếp nhận đợt đăng ký, thu và đối soát phí, xếp lịch/phòng thi, phát hành phiếu dự thi, xử lý gia hạn, nhập kết quả, cấp chứng chỉ và ghi nhận bàn giao. Giao diện hỗ trợ tiếng Việt và tiếng Anh; quyền được kiểm tra tại backend theo tài khoản nhân viên.
 
-## Các quy trình nghiệp vụ chính
+Đây là prototype học thuật chạy trên máy cá nhân. Dữ liệu khởi tạo là dữ liệu giả lập; ứng dụng không kết nối ngân hàng, đơn vị khảo thí, email hay đơn vị chuyển phát. PostgreSQL trong thư mục `database/` là thiết kế đích, chưa phải database đang chạy. Chế độ `production` bị chặn có chủ đích cho đến khi các hạng mục tại [production-readiness.md](docs/production-readiness.md) được hoàn tất và đánh giá.
 
-### 1. Đăng ký kiểm tra
-- Tiếp nhận thông tin người đăng ký và người thi.
-- Cho phép đăng ký nhiều lịch thi hoặc nhiều loại đánh giá (Anh ngữ, Tin học).
-- Với khách hàng tự do: kiểm tra thông tin → hiển thị lịch còn chỗ → lập và in phiếu đăng ký → cập nhật sĩ số lịch thi.
-- Với khách hàng đơn vị: nhận danh sách + thời gian mong muốn → kiểm tra đủ sĩ số, đủ giám thị và phòng trống → lên lịch, xếp phòng → phản hồi đơn vị → chuyển sang thanh toán.
+### Phạm vi nghiệp vụ
 
-### 2. Thanh toán và phát hành phiếu dự thi
-- Khách hàng thanh toán theo phiếu đăng ký (tiền mặt; đơn vị có thêm chuyển khoản).
-- Đơn vị có số thí sinh lớn được hỗ trợ trợ giá theo quy định trung tâm.
-- Cho phép chậm thanh toán tối đa **3 ngày** kể từ ngày đăng ký; quá hạn thì phiếu bị hủy.
-- Trước kỳ thi **2 tuần**, trung tâm phát hành phiếu dự thi (số báo danh, thời gian, địa điểm) và gửi email thông báo.
+| Khu vực | Nghiệp vụ chính | Vai trò phụ trách |
+|---|---|---|
+| Đăng ký | Tạo đợt đăng ký cá nhân/đơn vị, chọn kỳ thi, kiểm tra sức chứa và phí | Tiếp nhận |
+| Thanh toán | Ghi nhận tiền mặt/chuyển khoản, đối soát tham chiếu, theo dõi công nợ | Kế toán |
+| Lịch thi & phiếu dự thi | Quản lý kỳ thi, phòng, thời gian, giám thị, sức chứa và phiếu dự thi | Điều phối khảo thí |
+| Gia hạn | Gửi yêu cầu, kiểm tra điều kiện và xử lý phí/gia hạn | Tiếp nhận, Kế toán |
+| Kết quả & chứng chỉ | Nhập kết quả cho lượt thi hợp lệ, kiểm tra hồ sơ, cấp số chứng chỉ | Nhập liệu kết quả |
+| Bàn giao | Ghi nhận nhận tại quầy hoặc gửi chứng chỉ cho đơn vị | Tiếp nhận |
+| Quản trị nhân viên | Tạo tài khoản, đổi vai trò, đặt lại mật khẩu, vô hiệu hóa và thu hồi phiên | Quản trị hệ thống |
 
-### 3. Gia hạn thời gian thi
-- Mỗi phiếu dự thi được gia hạn tối đa **2 lần**.
-- Phải yêu cầu trước giờ thi ít nhất **24 giờ**.
-- Trường hợp đặc biệt (bệnh tật, tai nạn, tang sự…) có minh chứng: gia hạn miễn phí.
-- Trường hợp khác: thu phí gia hạn, sau đó đưa vào danh sách chờ phát hành phiếu dự thi mới.
+Các ngưỡng nghiệp vụ còn chờ chủ đồ án xác nhận được ghi trong [decision-and-acceptance-evidence.md](docs/decision-and-acceptance-evidence.md); không xem các giả định đang mở là chính sách đã được trung tâm duyệt.
 
-### 4. Cấp chứng chỉ
-- Sau khi thi, bài được chuyển sang đơn vị chấm thi.
-- Trung tâm ghi nhận kết quả và thông tin chứng chỉ, email thông báo khách hàng.
-- Khách hàng tự do nhận chứng chỉ tại trung tâm và xác nhận đã nhận.
-- Khách hàng đơn vị được gửi bưu điện theo địa chỉ trên phiếu đăng ký ban đầu.
+### Phân quyền
 
----
+| Vai trò | Quyền nghiệp vụ chính |
+|---|---|
+| Tiếp nhận | Đăng ký, gia hạn, tra cứu chứng chỉ và bàn giao; chỉ thấy trạng thái thanh toán ở cấp đợt |
+| Kế toán | Ghi/đối soát giao dịch, xử lý phí gia hạn và các thay đổi liên quan đến thanh toán |
+| Điều phối khảo thí | Quản lý kỳ thi, xếp lịch/phòng/giám thị và phát hành phiếu dự thi |
+| Nhập liệu kết quả | Nhập kết quả và xử lý điều kiện cấp chứng chỉ |
+| Quản trị hệ thống | Quản lý tài khoản và vai trò; tách biệt khỏi dữ liệu thí sinh, kết quả và tài chính |
 
-## Phạm vi hệ thống cần xây dựng
+> Ẩn một mục trên giao diện không được xem là biện pháp phân quyền. API kiểm tra phiên đăng nhập và quyền của từng vai trò tại máy chủ; chi tiết quyền đọc/ghi được mô tả trong [backend/README.md](backend/README.md).
 
-Project hướng tới một hệ thống thông tin hỗ trợ các chức năng:
+## Overview
 
-- Lập và quản lý phiếu đăng ký (cá nhân / theo lô đơn vị).
-- Quản lý lịch thi, phòng thi và sĩ số đăng ký.
-- Thanh toán, ghi nhận giao dịch, áp dụng trợ giá, hủy phiếu quá hạn.
-- Phát hành và tra cứu phiếu dự thi.
-- Tiếp nhận / duyệt gia hạn lịch thi.
-- Nhập kết quả thi, quản lý và giao nhận chứng chỉ.
-- Phân quyền theo vai trò vận hành (tiếp nhận, kế toán, nhập liệu, quản trị).
+ACCI models an examination centre’s operational workflow: registration batches, payment and reconciliation, exam scheduling and room allocation, admission tickets, extensions, results, certificates, and delivery handover. The interface supports Vietnamese and English. Server-side role checks control access to operational data and mutations.
 
----
+This is a local academic prototype that uses fictional demonstration data. It does not connect to banks, exam boards, email, or courier services. The PostgreSQL schema is a target design; the running local application uses SQLite. Production startup is deliberately blocked. See the [readiness record](docs/production-readiness.md) for implemented controls and remaining work.
 
-## Tài liệu trong repository
+## Architecture
 
-```text
-PTTKHTTT_Project/
-├── README.md
-├── DOAN_PTTKHTTT.pdf              # Đề bài / đặc tả bài toán
-├── BT-Thiet ke giao dien.pdf      # Bài tập thiết kế giao diện
-└── Report/
-    ├── GD1.pdf                    # Báo cáo giai đoạn 1: phân tích nghiệp vụ & hệ thống
-    └── GĐ2.pdf                    # Báo cáo giai đoạn 2: thiết kế hệ thống
+```mermaid
+flowchart LR
+    Staff[Staff member] --> UI[Browser workspace<br/>Vanilla JavaScript + CSS]
+    UI -->|same-origin HTTP on loopback| API[Python standard-library service]
+    API --> Auth[Session and role checks]
+    API --> Rules[Server-side domain validation]
+    API --> DB[(SQLite local demo)]
+    Schema[PostgreSQL target schema] -. design only .-> DB
 ```
 
-| Tài liệu | Nội dung liên quan project |
+### Technology
+
+| Layer | Implementation | Status |
+|---|---|---|
+| User interface | Browser-native JavaScript modules, CSS design tokens, bilingual copy, Vite build | Implemented |
+| Local service | Python standard library HTTP server | Implemented for loopback demo |
+| Local persistence | Relational SQLite repository with constraints and migration logic | Implemented for demo data |
+| Target data design | PostgreSQL DDL, relational constraints and transaction contract | Designed; not deployed |
+| External integrations | Payment, identity federation, exam board, email, postal delivery | Not implemented |
+
+The browser bundle is generated from `prototype/src/` into `prototype/dist/app.bundle.js`. Registration and batch payment use server commands that derive key values and persist the affected records transactionally. Other workflows still use a revision-checked compatibility state endpoint; see [backend/README.md](backend/README.md) for the current boundary.
+
+### End-to-end workflow
+
+```mermaid
+flowchart LR
+    A[Registration batch] --> B[Payment and reconciliation]
+    B --> C[Schedule, room and invigilator]
+    C --> D[Admission ticket]
+    D --> E[Exam completed]
+    E --> F[Result entry]
+    F --> G{Pass and documents complete?}
+    G -->|No| H[No certificate issued or verification pending]
+    G -->|Yes| I[Issue certificate]
+    I --> J{Candidate type}
+    J -->|Individual| K[Record counter collection]
+    J -->|Organisation| L[Record postal delivery]
+```
+
+Business policies such as payment deadlines, discounts, ticket issue timing, extension limits, pass thresholds, and certificate-document checks must follow the approved assignment requirements. Unresolved interpretations are listed as decisions rather than silently treated as settled policy.
+
+## Run locally
+
+### Requirements
+
+- Python 3.9 or later for the local service.
+- Node.js 22.12 or later and npm for Vite development/build commands.
+- Docker Compose only if you want the containerized local demo.
+
+### Option A — run the service and UI together
+
+From the repository root:
+
+```sh
+python3 backend/server.py
+```
+
+Open <http://127.0.0.1:8000>. The service binds to loopback by default and creates `backend/data/acci.sqlite3` on first start. A fresh database generates one-time local passwords and prints them to the server terminal; usernames and roles are listed in [backend/README.md](backend/README.md). Keep that output local and do not reuse those passwords.
+
+### Option B — Vite development server
+
+Terminal 1, start the local API:
+
+```sh
+python3 backend/server.py
+```
+
+Terminal 2, install locked dependencies and start Vite:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173>. The Vite configuration proxies `/api` to the loopback Python service.
+
+Create a static frontend build with:
+
+```sh
+npm run build
+```
+
+The build is written to `dist/web/`. It does not make the application production-ready; the backend remains a local SQLite demo.
+
+### Option C — Docker Compose
+
+```sh
+docker compose up --build
+```
+
+Open <http://127.0.0.1:8000>. Compose publishes the service only on host loopback and stores local data in a named volume. Stop it with `Ctrl+C`; remove the demo container with `docker compose down`. The named data volume is retained unless explicitly removed.
+
+`ACCI_ENV=production` intentionally fails at startup. Do not set `ACCI_ALLOW_NONLOCAL_BIND` for a publicly reachable deployment.
+
+## Screenshots
+
+The repository includes a mobile capture of the results-and-certificates workflow. It shows the responsive layout without exposing the named sample rows present in older desktop/tablet captures:
+
+| Viewport | Screenshot |
 |---|---|
-| `DOAN_PTTKHTTT.pdf` | Mô tả đầy đủ bài toán ACCI và yêu cầu đồ án |
-| `Report/GD1.pdf` | Use case, đặc tả, activity diagram, object diagram, phân tích hệ thống |
-| `Report/GĐ2.pdf` | Thiết kế CSDL quan hệ và sơ đồ lớp mức phân tích |
-| `BT-Thiet ke giao dien.pdf` | Định hướng thiết kế màn hình giao diện |
+| Mobile | [Open image](prototype/screenshots/results-mobile.png) |
 
----
+The image illustrates one workflow screen, not every role or state. To reproduce the local application at other viewports, follow [Run locally](#run-locally).
 
-## Kết quả hướng tới của project
+## Security and data handling
 
-1. **Phân tích:** nắm rõ quy trình nghiệp vụ và quy tắc ràng buộc (hạn thanh toán, gia hạn, trợ giá, phát hành PDT…).
-2. **Thiết kế:** đề xuất mô hình dữ liệu và luồng tương tác phù hợp để tin học hóa các quy trình trên.
-3. **Cài đặt minh họa:** hiện thực một số giao diện chính phản ánh đúng thiết kế (đăng ký, thanh toán, gia hạn, cấp chứng chỉ…).
+### Controls in the local prototype
+
+- The default service address is `127.0.0.1`; host headers and same-origin write requests are checked.
+- Authentication uses salted PBKDF2-HMAC-SHA256 password hashes in the local service. Opaque session tokens are sent in an `HttpOnly`, `SameSite=Strict` cookie; only token digests are stored.
+- API reads and mutations are scoped by the server-side role. Account changes revoke the affected staff sessions and are recorded in an account audit table.
+- Registration and batch-payment commands validate current state and write the affected aggregate within a database transaction. Compatibility snapshot writes require a matching revision and domain validation.
+- On POSIX systems, the local database directory and files are restricted; SQLite files, environment files, caches, and build outputs are excluded by `.gitignore`.
+- Production startup is blocked rather than silently running the SQLite demo as a production service.
+
+### Known production blockers
+
+This project is **not production-ready** and must not store real candidate data or be exposed to the public internet. The current local HTTP service does not set the `Secure` cookie attribute; it has no MFA, production secret provisioning, TLS ingress, edge/IP-based rate limiting, independent security assessment, or PostgreSQL-backed domain persistence. Several workflows still use a compatibility snapshot write path. Review [docs/production-readiness.md](docs/production-readiness.md) before any deployment discussion.
+
+### Repository hygiene
+
+- Never commit `.env` files, passwords, access tokens, local SQLite databases, real candidate information, or local backups.
+- The public repository should contain source code, technical design, and synthetic assets only. Course hand-in files with student/team details and course-provided templates are kept out of this source repository.
+- Demo passwords are generated for each fresh local database and are not versioned. Do not commit startup logs or reuse the passwords.
+- For a suspected vulnerability, use GitHub’s private vulnerability reporting for this repository when available. Do not publish exploit details or real personal data in a public issue.
+
+## Project structure
+
+```text
+backend/
+  server.py                 Local HTTP service, authentication and role checks
+  domain_rules.py           Server-side business invariants and transitions
+  repository.py             SQLite schema, migration and transactional commands
+  seed_state.json           Fictional first-run workflow data
+  data/                     Runtime SQLite database; ignored by Git
+database/
+  schema.sql                PostgreSQL target schema; design artefact only
+  transaction_contract.md   Target transaction and locking rules
+design-system/
+  acci-exam-operations/     UI tokens, interaction and accessibility guidance
+docs/
+  decision-and-acceptance-evidence.md
+  production-readiness.md
+  technology-modernization.md
+prototype/
+  index.html                Application entry page
+  src/js/                   Shared state, localization and workflow views
+  src/css/                  Tokens, shell, forms, responsive and finish layers
+  assets/                   Brand, mascot and examination-centre illustration
+  dist/app.bundle.js        Generated browser bundle
+  screenshots/              Mobile product capture; other local captures are excluded
+scripts/
+  prototype/                Dependency-free source bundler
+  diagrams/                 UML and ERD renderers
+  reports/                  Academic report generation utilities (local)
+```
+
+## Technical documentation
+
+- [Prototype setup and source map](prototype/README.md)
+- [Backend behavior, demo accounts and role boundaries](backend/README.md)
+- [PostgreSQL target schema](database/schema.sql)
+- [Transaction contract](database/transaction_contract.md)
+- [Production readiness and security gaps](docs/production-readiness.md)
+- [Open decisions and acceptance evidence](docs/decision-and-acceptance-evidence.md)
+- [Technology choices](docs/technology-modernization.md)
+- [Design system](design-system/acci-exam-operations/MASTER.md)
+
+## Development notes
+
+Edit source files under `prototype/src/`; do not hand-edit the generated `prototype/dist/app.bundle.js`. Rebuild it with `npm run prototype:bundle` (also run automatically by `npm run dev` and `npm run build`). Keep changes focused, preserve the Vietnamese/English copy in `prototype/src/js/i18n/`, and update the technical documentation when a business rule or permission boundary changes.
+
+There is not yet an automated test suite or CI workflow in this academic repository. Build success and a manual local walkthrough do not constitute a security certification or production acceptance.

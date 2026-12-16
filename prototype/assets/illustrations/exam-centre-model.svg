@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="350" viewBox="0 0 520 350" fill="none">
+  <defs>
+    <linearGradient id="ground" x1="98" y1="222" x2="407" y2="307" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFF"/>
+      <stop offset="1" stop-color="#DBECF7"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="206" y1="39" x2="359" y2="171" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBF7"/>
+    </linearGradient>
+    <linearGradient id="wallLeft" x1="158" y1="132" x2="256" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F4FB"/>
+      <stop offset="1" stop-color="#BED8EC"/>
+    </linearGradient>
+    <linearGradient id="wallRight" x1="260" y1="180" x2="378" y2="266" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FAFD"/>
+      <stop offset="1" stop-color="#D7E6F2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="289" y1="157" x2="310" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F2F3"/>
+      <stop offset="1" stop-color="#86C9D6"/>
+    </linearGradient>
+    <linearGradient id="walkway" x1="274" y1="258" x2="321" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8DDE9"/>
+      <stop offset="1" stop-color="#F3F8FB"/>
+    </linearGradient>
+    <filter id="softShadow" x="42" y="24" width="476" height="326" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="283" cy="297" rx="191" ry="24" fill="#426D8B" fill-opacity=".13" filter="url(#softShadow)"/>
+  <path d="M68 247 254 143l208 105-185 103L68 247Z" fill="url(#ground)" stroke="#C9DFEF" stroke-width="1.5"/>
+  <path d="m99 264 185 94m-91-129 185 94M163 225l-1 17m62-51-1 17m61 17-1 17m62 17-1 17" stroke="#B8D4E6" stroke-opacity=".5" stroke-width="1.2"/>
+  <path d="m276 249 28 16-47 27-28-16 47-27Z" fill="url(#walkway)" stroke="#B9D5E4"/>
+  <path d="m257 260 28 16m-18-27 28 16m-47 11 28 16" stroke="#FFF" stroke-opacity=".8" stroke-width="2"/>
+
+  <g transform="translate(48 0)">
+    <!-- Isometric examination centre: two visible facades and a bright roof. -->
+    <path d="m250 39 135 77-135 77-135-77L250 39Z" fill="url(#roof)" stroke="#B7D2E5" stroke-width="2" stroke-linejoin="round"/>
+    <path d="m115 116 135 77v88l-135-77v-88Z" fill="url(#wallLeft)" stroke="#A8C9E0" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m250 193 135-77v88l-135 77v-88Z" fill="url(#wallRight)" stroke="#C0D7E8" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Roof terrace, skylights and solar canopy. -->
+    <path d="m185 111 65-37 66 37-66 38-65-38Z" fill="#E6F3F9" stroke="#C3DBE9" stroke-width="1.5"/>
+    <path d="m202 103 48-27 48 27-48 28-48-28Z" fill="#FDFEFF" stroke="#BDD6E7" stroke-width="1.5"/>
+    <path d="m211 101 39-22 38 22-39 23-38-23Z" fill="#D5EEF1" stroke="#9DCBD4"/>
+    <path d="m211 101 38 23v-5l-38-22v4Zm38 23 39-23v-5l-39 23v5Z" fill="#AACDD8"/>
+    <path d="m310 103 35-20 25 14-35 21-25-15Z" fill="#2D668A" stroke="#1F5277" stroke-width="1.2"/>
+    <path d="m316 103 25 15m-13-20 25 15" stroke="#91C7DD" stroke-width="1"/>
+    <path d="m250 147 66-38" stroke="#C2DFEA" stroke-width="1.2"/>
+
+    <!-- Exam room windows. -->
+    <path d="m142 136 25 14v29l-25-14v-29Zm42 24 25 14v29l-25-14v-29Z" fill="url(#glass)" stroke="#78B6CA" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m154 143 1 32m42-7 1 32m-14-34 25 14m-67-5 25 14" stroke="#F6FFFF" stroke-opacity=".9" stroke-width="1.5"/>
+    <path d="m278 183 27-16v29l-27 16v-29Zm45-26 27-16v29l-27 16v-29Z" fill="url(#glass)" stroke="#87BDCF" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m291 175 1 29m45-55 1 29m-60 18 27-16m18-10 27-16" stroke="#F9FFFF" stroke-opacity=".9" stroke-width="1.5"/>
+
+    <!-- Reception entrance and small canopy. -->
+    <path d="m214 172 25 14v57l-25-14v-57Z" fill="#FFFFFF" stroke="#8FB9D1" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m220 180 14 8v46l-14-8v-46Z" fill="#8BC7D4"/>
+    <circle cx="231" cy="210" r="1.7" fill="#FFF5D7"/>
+    <path d="m204 170 22-13 25 14-22 13-25-14Z" fill="#E78B74" stroke="#CF705B" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="m208 170 21-12m-12 16 21-12" stroke="#F9C1AD" stroke-width="1"/>
+    <path d="m207 236 38 22m-42-15 43 25m-45-16 38 22" stroke="#9FBFD2" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- A restrained ACCI sign on the facade. -->
+    <path d="m300 224 38-22v17l-38 22v-17Z" fill="#FFF" stroke="#B8D2E2" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="m307 222 7-4m4 2 5-3m3 1 7-4" stroke="#147E81" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="310" cy="228" r="2.5" fill="#F1A07E"/>
+
+    <!-- Soft landscape and a person for scale. -->
+    <path d="m393 229 23-13 23 13-23 13-23-13Z" fill="#BFDDE6" stroke="#A7CFDA"/>
+    <path d="M407 218c-8-5-5-16 2-20 0-9 13-12 19-4 9 1 11 14 3 19-4 8-18 10-24 5Z" fill="#6BAF9C"/>
+    <path d="M418 221v16m-6 0h13" stroke="#8E725C" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="101" cy="226" r="8" fill="#E5A781"/>
+    <path d="m94 237 14 8v25l-14-8v-25Z" fill="#F28D76"/>
+    <path d="m94 247-8 9m22-5 8 9m-15 6-4 9m8-7 5 12" stroke="#3C6F8D" stroke-width="3" stroke-linecap="round"/>
+    <path d="m93 223 16 9" stroke="#244B67" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <path d="M75 247c10 0 16-5 20-12m343 8c10-3 16-8 19-15" stroke="#7FAFC7" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <circle cx="104" cy="225" r="4" fill="#F5B64F" fill-opacity=".9"/>
+</svg>

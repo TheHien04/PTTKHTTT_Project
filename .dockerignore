@@ -1,0 +1,9 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+dist
+backend/data
+Report/*.docx
+Report/*.pdf
+prototype/screenshots

@@ -1,0 +1,122 @@
+/* ACCI UI system — primitives → semantic tokens → component tokens */
+:root {
+  /* Primitive palette */
+  --p-slate-950: #101827;
+  --p-slate-900: #172235;
+  --p-slate-800: #25334a;
+  --p-slate-700: #40516c;
+  --p-slate-600: #60708a;
+  --p-slate-500: #64748b;
+  --p-slate-400: #a7b1c0;
+  --p-slate-300: #d4dbe5;
+  --p-slate-200: #e5e9f0;
+  --p-slate-100: #f0f3f8;
+  --p-slate-50: #f7f8fb;
+  --p-white: #ffffff;
+  --p-blue-800: #123b63;
+  --p-blue-700: #165ea8;
+  --p-blue-600: #2b7fc1;
+  --p-blue-100: #dceafa;
+  --p-blue-50: #f2f7fd;
+  --p-navy-950: #0d2238;
+  --p-navy-900: #102a43;
+  --p-navy-800: #173b59;
+  --p-teal-400: #6dd6ce;
+  --p-neutral-mist: #f6f8fb;
+  --p-neutral-warm-50: #f8fafc;
+  --p-coral-700: #b95643;
+  --p-coral-100: #ffede7;
+  --p-coral-50: #fff6f1;
+  --p-green-700: #16704d;
+  --p-green-400: #46c89a;
+  --p-green-100: #e4f5ed;
+  --p-amber-700: #94631d;
+  --p-amber-100: #fff2dc;
+  --p-red-700: #b13f4b;
+  --p-red-100: #ffeaed;
+  --p-cyan-700: #216b84;
+  --p-cyan-100: #e6f5f8;
+
+  /* Primitive scales */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 24 39 / 0.04);
+  --shadow-md: 0 8px 24px rgb(16 24 39 / 0.06);
+  --shadow-float: 0 16px 44px rgb(16 24 39 / 0.14);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Semantic tokens */
+  --color-canvas: var(--p-neutral-mist);
+  --color-surface: var(--p-white);
+  --color-surface-subtle: var(--p-slate-100);
+  --color-text: var(--p-slate-900);
+  --color-text-strong: var(--p-slate-950);
+  --color-text-muted: var(--p-slate-600);
+  --color-text-subtle: var(--p-slate-500);
+  --color-border: var(--p-slate-200);
+  --color-border-strong: var(--p-slate-300);
+  --color-primary: var(--p-blue-700);
+  --color-primary-hover: var(--p-blue-800);
+  --color-primary-soft: var(--p-blue-50);
+  --color-success: var(--p-green-700);
+  --color-success-soft: var(--p-green-100);
+  --color-warning: var(--p-amber-700);
+  --color-warning-soft: var(--p-amber-100);
+  --color-danger: var(--p-red-700);
+  --color-danger-soft: var(--p-red-100);
+  --color-info: var(--p-cyan-700);
+  --color-info-soft: var(--p-cyan-100);
+  --focus-ring: var(--p-blue-600);
+  --space-page: clamp(1.125rem, 3vw, 2.75rem);
+
+  /* Component tokens */
+  --sidebar-bg: var(--p-navy-900);
+  --sidebar-panel: rgb(255 255 255 / 0.07);
+  --sidebar-text: #eef5fb;
+  --sidebar-muted: #abc0d2;
+  --sidebar-active: rgb(105 190 228 / 0.13);
+  --sidebar-width: 258px;
+  --topbar-height: 76px;
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-padding: 1.25rem;
+  --card-shadow: var(--shadow-sm);
+  --button-radius: 0.7rem;
+  --button-height: 2.625rem;
+  --input-radius: 0.65rem;
+  --input-focus-shadow: 0 0 0 3px rgb(43 127 193 / 0.16);
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; color: var(--color-text); background: radial-gradient(ellipse 56% 28% at 82% 0%, rgb(220 234 250 / 0.52), transparent 72%), radial-gradient(ellipse 42% 24% at 18% 5%, rgb(255 237 231 / 0.38), transparent 72%), var(--color-canvas); font-size: 14px; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+::selection { color: var(--p-slate-950); background: var(--p-blue-100); }
+
+.skip-link { position: fixed; z-index: 20; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1rem; color: var(--p-white); background: var(--color-primary); border-radius: var(--radius-sm); transform: translateY(-150%); transition: transform var(--duration-fast); }
+.skip-link:focus { transform: translateY(0); }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }

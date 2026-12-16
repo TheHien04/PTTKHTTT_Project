@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "counters": {
+    "batch": 143,
+    "entry": 1521,
+    "exam": 5,
+    "payment": 2,
+    "ticket": 1,
+    "extension": 28,
+    "result": 1,
+    "certificate": 1,
+    "delivery": 0
+  },
+  "policy": {
+    "paymentWindowHours": 72,
+    "discountThreshold": 20,
+    "discountDefault": 0.1,
+    "discountCap": 0.15,
+    "extensionLimit": 2,
+    "extensionNoticeHours": 24,
+    "extensionFeeDemo": 100000
+  },
+  "exams": [
+    {
+      "id": "EX-B1-PAST",
+      "certificateType": "B1",
+      "name": "Anh ngữ B1",
+      "startsAt": "2026-12-13T01:00:00.000Z",
+      "endsAt": "2026-12-13T04:00:00.000Z",
+      "room": "P.203",
+      "capacity": 30,
+      "invigilators": [
+        "Invigilator A",
+        "Invigilator B"
+      ],
+      "fee": 300000,
+      "passMark": 70,
+      "status": "DA_XAC_NHAN"
+    },
+    {
+      "id": "EX-B1-NOW",
+      "certificateType": "B1",
+      "name": "Anh ngữ B1",
+      "startsAt": "2026-12-26T01:00:00.000Z",
+      "endsAt": "2026-12-26T04:00:00.000Z",
+      "room": "P.203",
+      "capacity": 30,
+      "invigilators": [
+        "Invigilator C",
+        "Invigilator D"
+      ],
+      "fee": 300000,
+      "passMark": 70,
+      "status": "DA_XAC_NHAN"
+    },
+    {
+      "id": "EX-IT-NEXT",
+      "certificateType": "IT",
+      "name": "Tin học cơ bản",
+      "startsAt": "2027-01-07T06:00:00.000Z",
+      "endsAt": "2027-01-07T09:00:00.000Z",
+      "room": "P.105",
+      "capacity": 24,
+      "invigilators": [
+        "Invigilator E",
+        "Invigilator F"
+      ],
+      "fee": 450000,
+      "passMark": 70,
+      "status": "DA_XAC_NHAN"
+    },
+    {
+      "id": "EX-A2-NEXT",
+      "certificateType": "A2",
+      "name": "Anh ngữ A2",
+      "startsAt": "2027-01-20T01:00:00.000Z",
+      "endsAt": "2027-01-20T04:00:00.000Z",
+      "room": "P.301",
+      "capacity": 20,
+      "invigilators": [
+        "Invigilator G"
+      ],
+      "fee": 300000,
+      "passMark": 70,
+      "status": "DA_XAC_NHAN"
+    },
+    {
+      "id": "EX-B1-FUTURE",
+      "certificateType": "B1",
+      "name": "Anh ngữ B1",
+      "startsAt": "2027-01-29T01:00:00.000Z",
+      "endsAt": "2027-01-29T04:00:00.000Z",
+      "room": "P.203",
+      "capacity": 30,
+      "invigilators": [
+        "Invigilator H",
+        "Invigilator I"
+      ],
+      "fee": 300000,
+      "passMark": 70,
+      "status": "DA_XAC_NHAN"
+    }
+  ],
+  "batches": [
+    {
+      "id": "DOT-2026-0140",
+      "customer": {
+        "type": "Cá nhân",
+        "name": "Demo Individual 001",
+        "email": "individual.001@example.test",
+        "phone": "0000000000",
+        "addressSnapshot": "Fictional sample address"
+      },
+      "createdAt": "2026-12-10T02:00:00.000Z",
+      "paymentDeadline": "2026-12-13T02:00:00.000Z",
+      "entries": [
+        {
+          "id": "CT-2026-0140",
+          "candidateName": "Candidate 001",
+          "examId": "EX-B1-PAST",
+          "status": "DA_THI",
+          "fee": 300000
+        }
+      ],
+      "grossAmount": 300000,
+      "discountRate": 0,
+      "discountAmount": 0,
+      "amountDue": 300000,
+      "status": "DA_THANH_TOAN"
+    },
+    {
+      "id": "DOT-2026-0141",
+      "customer": {
+        "type": "Cá nhân",
+        "name": "Demo Individual 002",
+        "email": "individual.002@example.test",
+        "phone": "0000000000",
+        "addressSnapshot": "Fictional sample address"
+      },
+      "createdAt": "2026-12-14T03:00:00.000Z",
+      "paymentDeadline": "2026-12-17T03:00:00.000Z",
+      "entries": [
+        {
+          "id": "CT-2026-0141",
+          "candidateName": "Candidate 002",
+          "examId": "EX-B1-NOW",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-0142",
+          "candidateName": "Candidate 003",
+          "examId": "EX-B1-NOW",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        }
+      ],
+      "grossAmount": 600000,
+      "discountRate": 0,
+      "discountAmount": 0,
+      "amountDue": 600000,
+      "status": "DA_THANH_TOAN"
+    },
+    {
+      "id": "DOT-2026-0142",
+      "customer": {
+        "type": "Đơn vị",
+        "name": "Demo Organisation 003",
+        "email": "organisation.003@example.test",
+        "phone": "0000000000",
+        "addressSnapshot": "Fictional sample address"
+      },
+      "createdAt": "2026-12-15T03:00:00.000Z",
+      "paymentDeadline": "2026-12-18T03:00:00.000Z",
+      "entries": [
+        {
+          "id": "CT-2026-1500",
+          "candidateName": "Candidate 004",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1501",
+          "candidateName": "Candidate 005",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1502",
+          "candidateName": "Candidate 006",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1503",
+          "candidateName": "Candidate 007",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1504",
+          "candidateName": "Candidate 008",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1505",
+          "candidateName": "Candidate 009",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1506",
+          "candidateName": "Candidate 010",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1507",
+          "candidateName": "Candidate 011",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1508",
+          "candidateName": "Candidate 012",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1509",
+          "candidateName": "Candidate 013",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1510",
+          "candidateName": "Candidate 014",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1511",
+          "candidateName": "Candidate 015",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1512",
+          "candidateName": "Candidate 016",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1513",
+          "candidateName": "Candidate 017",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1514",
+          "candidateName": "Candidate 018",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1515",
+          "candidateName": "Candidate 019",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1516",
+          "candidateName": "Candidate 020",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1517",
+          "candidateName": "Candidate 021",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1518",
+          "candidateName": "Candidate 022",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1519",
+          "candidateName": "Candidate 023",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        },
+        {
+          "id": "CT-2026-1520",
+          "candidateName": "Candidate 024",
+          "examId": "EX-B1-FUTURE",
+          "status": "DA_XAC_NHAN",
+          "fee": 300000
+        }
+      ],
+      "grossAmount": 6300000,
+      "discountRate": 0.1,
+      "discountAmount": 630000,
+      "amountDue": 5670000,
+      "status": "CHO_THANH_TOAN"
+    }
+  ],
+  "payments": [
+    {
+      "id": "TT-2026-00001",
+      "batchId": "DOT-2026-0140",
+      "extensionId": null,
+      "amount": 300000,
+      "method": "CHUYEN_KHOAN",
+      "reference": "DEMO-TXN-001",
+      "status": "THANH_CONG",
+      "createdAt": "2026-12-10T02:00:00.000Z",
+      "reconciledAt": "2026-12-10T02:00:00.000Z",
+      "note": "Synthetic demo payment record"
+    },
+    {
+      "id": "TT-2026-00002",
+      "batchId": "DOT-2026-0141",
+      "extensionId": null,
+      "amount": 600000,
+      "method": "TIEN_MAT",
+      "reference": "DEMO-TXN-002",
+      "status": "THANH_CONG",
+      "createdAt": "2026-12-14T03:00:00.000Z",
+      "reconciledAt": "2026-12-14T03:00:00.000Z",
+      "note": "Synthetic demo payment record"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "PDT-2026-00001",
+      "entryId": "CT-2026-0140",
+      "examId": "EX-B1-PAST",
+      "issuedAt": "2026-12-10T02:00:00.000Z",
+      "status": "HIEU_LUC",
+      "notificationStatus": "DA_GUI",
+      "exceptionReason": "",
+      "previousTicketId": null
+    }
+  ],
+  "extensions": [],
+  "results": [
+    {
+      "id": "KQ-2026-00001",
+      "ticketId": "PDT-2026-00001",
+      "entryId": "CT-2026-0140",
+      "examId": "EX-B1-PAST",
+      "score": 86,
+      "passed": true,
+      "passMark": 70,
+      "source": "BB-MAU-0140",
+      "enteredAt": "2026-12-14T07:00:00.000Z",
+      "documentsComplete": true
+    }
+  ],
+  "certificates": [
+    {
+      "id": "CC-2026-00001",
+      "number": "ACCI-CC-2026-00001",
+      "entryId": "CT-2026-0140",
+      "resultId": "KQ-2026-00001",
+      "issuedAt": "2026-12-15T03:00:00.000Z",
+      "documentsComplete": true,
+      "status": "CHO_GIAO"
+    }
+  ],
+  "deliveries": [],
+  "audit": [
+    {
+      "id": "AUD-3",
+      "at": "2026-12-15T03:00:00.000Z",
+      "action": "Tạo chứng chỉ mẫu",
+      "entity": "ChungChi",
+      "entityId": "CC-2026-00001",
+      "detail": "Synthetic demo workflow event"
+    },
+    {
+      "id": "AUD-2",
+      "at": "2026-12-14T07:00:00.000Z",
+      "action": "Nhập kết quả mẫu",
+      "entity": "KetQuaThi",
+      "entityId": "KQ-2026-00001",
+      "detail": "Synthetic demo workflow event"
+    },
+    {
+      "id": "AUD-1",
+      "at": "2026-12-10T02:00:00.000Z",
+      "action": "Khởi tạo hồ sơ ban đầu",
+      "entity": "PROJECT",
+      "entityId": "INIT",
+      "detail": "Synthetic demo workflow event"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+.DS_Store
+Thumbs.db
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# JavaScript/build output
+node_modules/
+/dist/
+coverage/
+.vite/
+
+# Runtime state and local backups
+backend/data/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.bak
+
+# Local academic hand-in files (may contain student/team details or course material)
+Report/*.docx
+Report/*.pdf
+Report/*.md
+Report/diagrams/original/
+Report/diagrams/*/fallback/
+Mau bao cao do an*.docx
+DOAN_PTTKHTTT.pdf
+BT-Thiet ke giao dien.pdf
+
+# Older full-size captures contain named synthetic rows; keep them local.
+prototype/screenshots/results-desktop.png
+prototype/screenshots/results-tablet.png
+
+# Editors and logs
+.vscode/
+.idea/
+*.log
+npm-debug.log*
