@@ -6,9 +6,9 @@
 
 [Tiếng Việt](#tổng-quan) · [English](#overview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Security](#security-and-data-handling) · [Project structure](#project-structure)
 
-![ACCI Results and Certificates workspace on mobile](prototype/screenshots/results-mobile.png)
+![ACCI examination-centre operations dashboard on desktop, Vietnamese interface](prototype/screenshots/acci-overview-desktop.png)
 
-*Results and certificate-delivery workspace. Screenshots use synthetic demonstration records.*
+*Desktop capture in Vietnamese. Screenshots use isolated synthetic demonstration records.*
 
 ## Tổng quan
 
@@ -146,13 +146,16 @@ Open <http://127.0.0.1:8000>. Compose publishes the service only on host loopbac
 
 ## Screenshots
 
-The repository includes a mobile capture of the results-and-certificates workflow. It shows the responsive layout without exposing the named sample rows present in older desktop/tablet captures:
+The repository includes full-width desktop captures of the overview and results-and-certificates workflows. Both PNGs are 1440 × 913 and were taken from the running local application using an isolated database with fictional records:
 
-| Viewport | Screenshot |
+| Screen | Screenshot |
 |---|---|
-| Mobile | [Open image](prototype/screenshots/results-mobile.png) |
+| Overview | [Open PNG](prototype/screenshots/acci-overview-desktop.png) |
+| Results & certificates | [Open PNG](prototype/screenshots/acci-results-desktop.png) |
 
-The image illustrates one workflow screen, not every role or state. To reproduce the local application at other viewports, follow [Run locally](#run-locally).
+The images show two representative screens, not every role or state. To reproduce the application at other viewports, follow [Run locally](#run-locally).
+
+![ACCI results and certificate-delivery workspace on desktop](prototype/screenshots/acci-results-desktop.png)
 
 ## Security and data handling
 
@@ -200,7 +203,7 @@ prototype/
   src/css/                  Tokens, shell, forms, responsive and finish layers
   assets/                   Brand, mascot and examination-centre illustration
   dist/app.bundle.js        Generated browser bundle
-  screenshots/              Mobile product capture; other local captures are excluded
+  screenshots/              Desktop overview and results captures (synthetic data)
 scripts/
   prototype/                Dependency-free source bundler
   diagrams/                 UML and ERD renderers

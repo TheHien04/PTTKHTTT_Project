@@ -43,10 +43,6 @@ Mau bao cao do an*.docx
 DOAN_PTTKHTTT.pdf
 BT-Thiet ke giao dien.pdf
 
-# Older full-size captures contain named synthetic rows; keep them local.
-prototype/screenshots/results-desktop.png
-prototype/screenshots/results-tablet.png
-
 # Editors and logs
 .vscode/
 .idea/
