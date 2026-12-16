@@ -4,7 +4,7 @@
 
 > Academic project for *Information Systems Analysis & Design (TH2012)*. This repository contains a local application prototype, synthetic demonstration data, and technical design artefacts. It is not a production examination platform.
 
-[Project overview](#project-overview) · [Interface gallery](#interface-gallery) · [Architecture](#architecture) · [Run locally](#run-locally) · [Security](#security-and-data-handling) · [Project structure](#project-structure)
+[Project overview](#project-overview) · [Course deliverables](#course-deliverables) · [Interface gallery](#interface-gallery) · [Architecture](#architecture) · [Run locally](#run-locally) · [Security](#security-and-data-handling) · [Project structure](#project-structure)
 
 ## Project overview
 
@@ -39,6 +39,18 @@ Unresolved assignment interpretations are recorded in [decision and acceptance e
 | Administrator | Staff accounts and role management, separated from candidate, result, and finance records. |
 
 Hiding a navigation item is not treated as authorization. The service checks the authenticated session and role on protected reads and writes. See [backend behavior and role boundaries](backend/README.md).
+
+## Course deliverables
+
+The repository includes the Vietnamese and English report editions for all three project phases. Each phase has a formatted Word document and a Markdown source that can be reviewed directly on GitHub. These reports contain the project team's names and student ID numbers.
+
+| Phase | Vietnamese edition | English edition |
+|---|---|---|
+| Phase 1 — Business and system analysis | [DOCX](Report/GD1_Phan_tich_nghiep_vu_va_he_thong.docx) · [Markdown](Report/GD1_Phan_tich_nghiep_vu_va_he_thong.md) | [DOCX](Report/GD1_System_Analysis_EN.docx) · [Markdown](Report/GD1_System_Analysis_EN.md) |
+| Phase 2 — System design | [DOCX](Report/GD2_Thiet_ke_he_thong.docx) · [Markdown](Report/GD2_Thiet_ke_he_thong.md) | [DOCX](Report/GD2_System_Design_EN.docx) · [Markdown](Report/GD2_System_Design_EN.md) |
+| Phase 3 — Implementation and complete report | [DOCX](Report/GD3_Bao_cao_tong_hop_va_cai_dat.docx) · [Markdown](Report/GD3_Bao_cao_tong_hop_va_cai_dat.md) | [DOCX](Report/GD3_Complete_Project_Report_EN.docx) · [Markdown](Report/GD3_Complete_Project_Report_EN.md) |
+
+The [TH2012 project brief](DOAN_PTTKHTTT.pdf) is included as the assignment reference. The instructor's blank report template and unrelated course exercise files are not included.
 
 ## Interface gallery
 
@@ -184,7 +196,7 @@ This project is **not production-ready** and must not store real candidate data 
 ### Repository hygiene
 
 - Never commit `.env` files, passwords, access tokens, local SQLite databases, real candidate information, or local backups.
-- Keep the public repository to source code, technical design, and synthetic assets. Course submission files with student/team details and course-provided templates do not belong in this source repository.
+- The published course reports intentionally include the project team roster. Do not add real candidate records, credentials, local backups, blank instructor templates, or unrelated course files.
 - Demo passwords are generated for each fresh local database and are not versioned. Do not commit startup logs or reuse the passwords.
 - For a suspected vulnerability, use GitHub's private vulnerability reporting for this repository when available. Do not publish exploit details or real personal data in a public issue.
 

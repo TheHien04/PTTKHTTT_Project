@@ -43,6 +43,21 @@ Mau bao cao do an*.docx
 DOAN_PTTKHTTT.pdf
 BT-Thiet ke giao dien.pdf
 
+# Course deliverables explicitly approved for the public repository
+!Report/GD1_Phan_tich_nghiep_vu_va_he_thong.docx
+!Report/GD1_System_Analysis_EN.docx
+!Report/GD2_Thiet_ke_he_thong.docx
+!Report/GD2_System_Design_EN.docx
+!Report/GD3_Bao_cao_tong_hop_va_cai_dat.docx
+!Report/GD3_Complete_Project_Report_EN.docx
+!Report/GD1_Phan_tich_nghiep_vu_va_he_thong.md
+!Report/GD1_System_Analysis_EN.md
+!Report/GD2_Thiet_ke_he_thong.md
+!Report/GD2_System_Design_EN.md
+!Report/GD3_Bao_cao_tong_hop_va_cai_dat.md
+!Report/GD3_Complete_Project_Report_EN.md
+!DOAN_PTTKHTTT.pdf
+
 # Editors and logs
 .vscode/
 .idea/
